@@ -160,25 +160,37 @@
     {
       "code": "DE",
       "name": "Germany",
-      "primaryGaap": "German GAAP (HGB) or EU-IFRS",
-      "regulator": "DRSC (ASCG) | Bundesanzeiger",
+      "primaryGaap": "German GAAP (Handelsgesetzbuch — HGB) or EU-IFRS",
+      "regulator": "DRSC / ASCG (Standard Setter) · Unternehmensregister (Registry)",
       "overview": {
-        "dualFramework": "Placeholder: Consolidated vs. standalone framework rules for Germany to be populated.",
-        "mandatoryCoA": "Placeholder: Chart of Accounts practice (SKR03 / SKR04) to be populated.",
-        "predefinedFsStructure": "Placeholder: HGB statutory Balance Sheet and P&L formats to be populated.",
-        "digitalFiling": "Placeholder: eBilanz XBRL, Bundesanzeiger, and ESEF rules to be populated.",
-        "languageRequirements": "Placeholder: German statutory language requirements to be populated.",
-        "taxAlignment": "Placeholder: Massgeblichkeitsprinzip book-tax alignment to be populated.",
-        "esgRegulations": "Placeholder: Sustainability & ESG rules to be populated.",
-        "retentionAndSigning": "Placeholder: Record retention and signing rules to be populated.",
+        "dualFramework": "Germany maintains a strict legal separation between statutory standalone accounts and consolidated group accounts. All standalone German commercial entities (including listed AGs and GmbHs) MUST prepare their statutory individual financial statements under the German Commercial Code (HGB) for dividend distribution and tax linkage purposes (§ 325(2a) allows an optional IFRS filing only for information, never replacing HGB). Capital-market-oriented parent companies must prepare consolidated financial statements under EU-endorsed IFRS (§ 315e HGB), whereas unlisted groups consolidate under HGB (with a voluntary option to elect EU-IFRS for group accounts).",
+        "mandatoryCoA": "German commercial law does not mandate a single statutory Chart of Accounts, though in practice nearly all businesses use standardized DATEV charts (SKR 03 structured by process flow or SKR 04 structured by statutory Balance Sheet and P&L order). However, every business subject to corporate or trade tax must map its general ledger accounts to the official Tax Authority XBRL Taxonomy (E-Bilanz) under § 5b EStG.",
+        "predefinedFsStructure": "Corporations (GmbH, UG, AG) and GmbH & Co. KG partnerships must follow rigid statutory formats prescribed in HGB § 266 (Balance Sheet ordered by INCREASING liquidity: Fixed Assets at the top, Current Assets below; Equity at the top, followed by Provisions and Liabilities) and HGB § 275 (allowing either the Total Cost Method 'Gesamtkostenverfahren' or the Cost of Sales Method 'Umsatzkostenverfahren').",
+        "digitalFiling": "Two separate mandatory electronic filings apply: (1) E-Bilanz in XBRL format submitted via ELSTER to the tax office (§ 5b EStG), and (2) statutory annual accounts submitted electronically (XML/XBRL) to the Unternehmensregister (§ 325 HGB—which replaced the Bundesanzeiger for financial years beginning after 31 Dec 2021). Micro-entities (§ 267a) may deposit their Balance Sheet without public display, and Small entities (§ 267(1)) file Balance Sheet and Notes only (keeping the P&L private).",
+        "languageRequirements": "Under HGB § 244, annual financial statements and consolidated financial statements MUST be prepared in the German language and denominated in Euro (EUR). Preparing statutory books in English or USD/GBP is not permitted.",
+        "taxAlignment": "Book-tax conformity in Germany is high due to the 'Maßgeblichkeitsprinzip' (§ 5(1) EStG): the HGB commercial Balance Sheet (Handelsbilanz) forms the binding legal starting point for the Tax Balance Sheet (Steuerbilanz), unless mandatory tax overrides apply (e.g., prohibitions on onerous-loss provisions, different pension discount rates, or tax depreciation limits). Following the 2009 BilMoG reform, 'reverse conformity' was abolished, allowing independent tax elections without distorting HGB accounts.",
+        "esgRegulations": "Under EU Omnibus I Directive (EU) 2026/470 (entered into force March 2026, transposition required by March 2027), mandatory CSRD sustainability reporting in Germany is narrowed to large companies and groups exceeding BOTH 1,000 average employees AND €450m net turnover (first-wave PIEs above those thresholds report from FY2025/2026; newly in-scope wave-2 groups report from FY2027). Separate EU Public Country-by-Country Reporting (§§ 342 et seq. HGB) applies to groups exceeding €750m consolidated revenue for FYs starting after 21 June 2024.",
+        "retentionAndSigning": "Following the Fourth Bureaucracy Relief Act (BEG IV) effective 1 January 2025, accounting vouchers and invoices (Buchungsbelege / § 257 HGB, § 147 AO, § 14b UStG) must be retained for 8 years (reduced from 10), while commercial books, inventories, annual accounts, and management reports remain at 10 years, and business correspondence at 6 years (all archived immutably under GoBD rules). Annual accounts must be signed and dated by all Managing Directors / Management Board members (§ 245 HGB).",
         "entityThresholds": [
-          { "entityType": "Placeholder Entity Tier", "sizeCriteria": "To be populated", "auditReq": "To be populated", "notes": "Placeholder entry for Germany." }
+          { "entityType": "Sole Trader (Einzelkaufmann — § 241a HGB)", "sizeCriteria": "Revenue ≤ €800k AND Annual Profit ≤ €80k in 2 consecutive FYs (raised from €600k/€60k in 2024)", "auditReq": "Exempt from full HGB bookkeeping & audit", "notes": "Below thresholds, eligible for simplified cash-basis tax accounting (EÜR under § 4(3) EStG)." },
+          { "entityType": "Micro Corporation (Kleinstkapitalgesellschaft — § 267a)", "sizeCriteria": "Do not exceed 2 of 3 in 2 consecutive FYs (FY ≥ 2024): Balance Sheet ≤ €450k | Revenue ≤ €900k | Employees ≤ 10", "auditReq": "Exempt from Statutory Audit", "notes": "Heavily condensed Balance Sheet & P&L; Notes (Anhang) may be omitted if specific disclosures appear below Balance Sheet; Balance Sheet deposited only." },
+          { "entityType": "Small Corporation (Kleine Kapitalgesellschaft — § 267(1))", "sizeCriteria": "Do not exceed 2 of 3 in 2 consecutive FYs: Balance Sheet ≤ €7.5m | Revenue ≤ €15m | Employees ≤ 50", "auditReq": "Exempt from Statutory Audit", "notes": "Exempt from Management Report (Lagebericht), Cash Flow Statement, and Deferred Tax (§ 274a); P&L not published publicly." },
+          { "entityType": "Medium Corporation (Mittelgroße Kapitalgesellschaft — § 267(2))", "sizeCriteria": "Do not exceed 2 of 3 in 2 consecutive FYs: Balance Sheet ≤ €25m | Revenue ≤ €50m | Employees ≤ 250", "auditReq": "Mandatory Statutory Audit (§ 316 HGB)", "notes": "Requires Wirtschaftsprüfer audit, Management Report, and full Notes (condensed Balance Sheet/Gross Profit P&L filing reliefs under § 327)." },
+          { "entityType": "Large Corporation / Listed PIE (Große Kapitalgesellschaft — § 267(3))", "sizeCriteria": "Exceeds 2 of 3 Medium thresholds (or capital-market-oriented under § 264d HGB)", "auditReq": "Mandatory Statutory Audit (§ 316 HGB)", "notes": "Full preparation, audit, and publication; capital-market-oriented entities also require Cash Flow Statement, Equity Statement, and CSRD/ESEF where applicable." }
         ],
         "keyDates": [
-          { "milestone": "Fiscal Year-End (Calendar Default)", "deadline": "31 December", "authority": "Placeholder" }
+          { "milestone": "Fiscal Year-End (Calendar Default)", "deadline": "31 December (or deviating 12-month fiscal year)", "authority": "HGB / Corporate Articles" },
+          { "milestone": "Preparation of Annual FS (Medium & Large Corp.)", "deadline": "Within 3 months of balance sheet date (31 March)", "authority": "HGB § 264(1)" },
+          { "milestone": "Preparation of Annual FS (Small Corp.)", "deadline": "Within 6 months of balance sheet date (30 June)", "authority": "HGB § 264(1) s.4" },
+          { "milestone": "Corporate & Trade Tax Return + E-Bilanz (Self-Filed)", "deadline": "End of 7th month post-tax year (31 July; extended to last day of Feb of 2nd following year with Steuerberater)", "authority": "AO § 149(2)–(3) / EStG § 5b" },
+          { "milestone": "Shareholder Adoption of Annual FS (GmbH)", "deadline": "Within 8 months of balance sheet date (11 months for small GmbH)", "authority": "GmbHG § 42a(2)" },
+          { "milestone": "Electronic Filing to Unternehmensregister", "deadline": "Within 12 months of balance sheet date (31 December; 4 months for listed companies)", "authority": "HGB § 325(1a)" }
         ],
         "officialSources": [
-          { "title": "Deutsches Rechnungslegungs Standards Committee (DRSC)", "url": "https://www.drsc.de/" }
+          { "title": "Gesetze im Internet — Handelsgesetzbuch (HGB)", "url": "https://www.gesetze-im-internet.de/hgb/" },
+          { "title": "Deutsches Rechnungslegungs Standards Committee (DRSC / ASCG)", "url": "https://www.drsc.de/" },
+          { "title": "Unternehmensregister (German Company Register)", "url": "https://www.unternehmensregister.de/" },
+          { "title": "BMF — E-Bilanz & Tax Accounting Guidance", "url": "https://www.bundesfinanzministerium.de/" }
         ]
       }
     },
@@ -815,7 +827,127 @@
       }
     },
     "FR": {},
-    "DE": {},
+     "DE": {
+      "FS_PRES": {
+        "ref": "HGB §§ 242–245, 264–278 & DRS 21",
+        "text": "Under the German Commercial Code (HGB), statutory annual financial statements of all merchants comprise a Balance Sheet (Bilanz) and Income Statement (Gewinn- und Verlustrechnung — GuV), expanded for corporations (GmbH, UG, AG) and GmbH & Co. KG partnerships by Notes (Anhang) and—for medium/large entities—a Management Report (Lagebericht). A Statement of Cash Flows (Kapitalflussrechnung, DRS 21) and Statement of Changes in Equity (Eigenkapitalspiegel, DRS 22) are MANDATORY ONLY for capital-market-oriented standalone corporations (§ 264(1) sentence 2) and consolidated group financial statements (§ 297(1))—private GmbHs and non-listed AGs are legally exempt.\n\nUnlike US GAAP, the German Balance Sheet (§ 266 HGB) is strictly ordered by INCREASING liquidity: Fixed Assets (Anlagevermögen) sit at the top, followed by Current Assets (Umlaufvermögen) and Prepaid Expenses; Liabilities begin with Equity (Eigenkapital) at the top, followed by Provisions (Rückstellungen), Payables (Verbindlichkeiten), and Deferred Income. The P&L (§ 275 HGB) offers a choice between the Total Cost Method (Gesamtkostenverfahren—still dominant in Germany, displaying changes in finished/WIP inventory as revenue-adjacent adjustments) and the Cost of Sales Method (Umsatzkostenverfahren). Statutory accounts must strictly be in German and EUR (§ 244 HGB).\n\nGoing concern (Fortführungsannahme, § 252(1)(2)) is evaluated for at least 12 months from the Balance Sheet date. Where a Cash Flow Statement is prepared under DRS 21, dividends paid MUST be classified in Financing Activities, while interest paid, interest received, and dividends received offer consistent policy choices (interest paid typically in Financing or Operating; interest/dividends received in Operating or Investing)."
+      },
+      "POLICIES": {
+        "ref": "HGB §§ 252(1)(6), 246(3), 285 Nr. 33",
+        "text": "German GAAP enforces strict valuation and presentation consistency (Bewertungsstetigkeit, § 252(1)(6) and Darstellungsstetigkeit, § 265(1) HGB). Deviations from previously applied accounting or valuation policies are permitted only in justified exceptional cases (e.g., corporate restructuring or alignment with a new group parent) and must be disclosed and quantified in the Notes.\n\nCrucially—contrasting sharply with US GAAP and UK GAAP—HGB does NOT restate approved prior-year statutory comparative columns for voluntary accounting policy changes or corrections of prior-period errors (unless an error renders the prior statements legally void under § 256 AktG)! Instead, the cumulative catch-up effect of a policy change or prior-period error discovered after shareholder adoption (Feststellung) is recorded in the CURRENT year's Income Statement (typically inside Other Operating Revenues or Other Operating Expenses, with narrative explanation in the Notes and comparative adjustments explained rather than overwriting prior-year numbers). Revisions to accounting estimates apply prospectively.\n\nSubsequent events between the Balance Sheet date and the date of preparation (Aufstellung) distinguish strictly between 'Wertaufhellung' (adjusting events revealing conditions that existed at year-end under § 252(1)(4)) and 'Wertbegründung' (non-adjusting post-year-end events). Medium and large corporations must disclose the nature and financial impact of material non-adjusting events in the Notes under § 285 Nr. 33 HGB."
+      },
+      "SEG_RP": {
+        "ref": "HGB § 285 Nr. 4, Nr. 9, Nr. 21 & DRS 28",
+        "text": "Segment reporting (Segmentberichterstattung under DRS 28 / IFRS 8) is MANDATORY ONLY for capital-market-oriented entities (§ 264(1) sentence 2) and consolidated group financial statements (§ 297(1)—optional for non-listed groups). Standalone non-listed corporations do not prepare CODM operating segment disclosures; however, Large corporations (§ 285 Nr. 4 HGB) must disaggregate annual turnover (Umsatzerlöse) by business activity and geographically determined markets in the Notes (omissible under § 286(2) only if seriously prejudicial).\n\nRelated party disclosures are governed by § 285 Nr. 21 HGB (for medium and large corporations; small corporations are generally exempt except for specific AG rules). Uniquely, HGB requires disclosing ONLY material transactions with related parties that were NOT concluded at arm's-length market conditions (marktexterne Bedingungen), stating the nature of the relationship, transaction values, and other key information needed to assess financial position.\n\nFurthermore, § 285 Nr. 21 explicitly exempts transactions entered into directly or indirectly between a parent and its 100%-owned subsidiaries (or between wholly owned sister subsidiaries). Separately, Medium and Large corporations must disclose total remuneration, pensions, advances, and loans granted to Managing Directors, Management Board, and Supervisory Board members under § 285 Nr. 9 (subject to the § 286(4) protection clause if individual compensation of 3 or fewer directors could be identified)."
+      },
+      "BUS_COMB": {
+        "ref": "HGB §§ 301, 307, 309 & DRS 23 (UmwG § 24)",
+        "text": "For consolidated acquisitions (Kapitalkonsolidierung under § 301 HGB and DRS 23), business combinations must be accounted for using the Revaluation/Purchase Method (Neubewertungsmethode) as of the date the entity becomes a subsidiary. (Note: for statutory legal mergers inside standalone accounts under the German Transformation Act—UmwG § 24—an acquirer may elect to carry over book values or step up to fair value!).\n\nTwo major substantive differences separate HGB from US GAAP/IFRS: First, directly attributable acquisition transaction costs (legal, advisory, due diligence fees) MUST BE CAPITALIZED into the cost of acquiring the shares/business (§ 255(1) HGB), increasing Goodwill rather than hitting P&L! Second, contingent consideration (earn-outs) is recognized once probable/reliably measurable and subsequent changes adjust acquisition cost and Goodwill rather than flowing through P&L.\n\nNon-Controlling Interest (§ 307 HGB) is measured strictly at its proportionate share of the fair value of identifiable net assets ('Partial Goodwill' only—no Full Goodwill option). Positive Goodwill (Geschäfts- oder Firmenwert) is ALWAYS treated as finite-lived and systematically amortized over its estimated useful life; where useful life cannot be reliably estimated in exceptional cases, HGB § 253(3) sentence 3–4 caps amortization strictly at 10 YEARS! Negative Goodwill (§ 309(2), 'Unterschiedsbetrag aus der Kapitalkonsolidierung') sits below Equity and is released to P&L only when expected losses materialize or upon realization as a bargain purchase."
+      },
+      "CONSOL": {
+        "ref": "HGB §§ 290–293, 310–312 & DRS 19/26/27",
+        "text": "Under HGB § 290, a German parent corporation must prepare consolidated financial statements if it can exercise controlling influence (beherrschender Einfluss) directly or indirectly over a subsidiary—triggered by majority voting rights (>50%), appointment/removal rights, control agreements, OR bearing the majority of economic risks and rewards of a Special Purpose Entity (Zweckgesellschaft, § 290(2)(4)). Intercompany balances, revenues, and unrealized profits are eliminated 100%.\n\nHGB provides generous consolidation exemptions: (1) Size-based Group Exemption (§ 293 HGB, thresholds raised in 2024)—a parent need not consolidate if in 2 consecutive years it stays below 2 of 3 limits: Gross (pre-elimination) Assets ≤ €30m / Revenues ≤ €60m / FTE ≤ 250, OR Net (consolidated) Assets ≤ €25m / Revenues ≤ €50m / FTE ≤ 250 (unless a group member is capital-market-oriented); and (2) Sub-group Exemption (§§ 291–292 HGB)—exempting German intermediate parents included in higher EU/EEA (or equivalent non-EU, e.g., US/UK) parent consolidated accounts published in German or English.\n\nAssociates (20%–50% significant influence, §§ 311–312, DRS 26) are accounted for under the Equity Method. For Joint Ventures (§ 310 HGB, DRS 27), German GAAP grants an explicit accounting policy choice between Proportionate Consolidation (Quotenkonsolidierung) AND the Equity Method."
+      },
+      "FX": {
+        "ref": "HGB §§ 244, 256a, 308a & DRS 25",
+        "text": "Under HGB § 244, standalone German financial statements MUST be kept and presented strictly in Euro (EUR)—there is NO functional currency election in statutory standalone HGB accounts. Foreign currency transactions are recorded at the transaction-date spot rate.\n\nAt the Balance Sheet date, HGB § 256a introduces a UNIQUE asymmetry driven by the German Imparity Principle (Imparitätsprinzip): foreign-currency assets and liabilities are translated at the mean spot exchange rate (Devisenkassamittelkurs). For short-term monetary items with a remaining maturity of 1 YEAR OR LESS (§ 256a sentence 2), BOTH unrealized FX losses AND unrealized FX gains are recognized immediately in P&L. However, for monetary items with a remaining maturity EXCEEDING 1 YEAR, unrealized FX losses MUST be recognized immediately, whereas unrealized FX GAINS ARE STRICTLY PROHIBITED from recognition (capped at historical EUR cost/liability floor)!\n\nWhen consolidating a foreign subsidiary whose currency is not EUR (§ 308a HGB, DRS 25), the Modified Closing Rate Method applies: Balance Sheet assets and liabilities are translated at the closing spot rate, P&L items at the period average rate, and Equity at historical rates. The resulting cumulative translation difference sits in Equity ('Eigenkapitaldifferenz aus Währungsumrechnung') and is recycled to P&L upon disposal of the subsidiary."
+      },
+      "HYPERINF": {
+        "ref": "DRS 25 (No Standalone HGB Hyperinflation Statute)",
+        "text": "The German Commercial Code (HGB) contains NO standalone statutory section governing hyperinflationary economies, because German statutory books must be kept in EUR (§ 244 HGB) and Germany is not hyperinflationary.\n\nWhen a German parent consolidating under HGB owns a subsidiary whose functional/reporting currency is that of a hyperinflationary economy (cumulative 3-year inflation approaching or exceeding 100%), German Accounting Standard DRS 25 (Währungsumrechnung im Konzernabschluss) provides an explicit accounting policy choice between two methods prior to EUR consolidation:\n\n(1) Inflation-Adjusted Closing Rate Method: first restate the subsidiary's non-monetary assets, equity, and P&L items using a local general price index into current period-end purchasing power (with net monetary gain/loss in P&L, similar to IAS 29), and then translate all items into EUR at the closing exchange rate; OR (2) Temporal / Historical Rate Method: skip price-level indexing entirely and remeasure non-monetary assets and equity directly at historical exchange rates into EUR (similar to US ASC 830), translating monetary items at the closing rate."
+      },
+      "CASH_EQ": {
+        "ref": "HGB § 266(2) B.IV & DRS 21",
+        "recognition": "On the statutory Balance Sheet (§ 266(2) B.IV), Cash ('Kassenbestand, Bundesbankguthaben, Guthaben bei Kreditinstituten und Schecks') comprises cash on hand, Bundesbank balances, demand/short-term bank deposits, and checks. Short-term marketable securities sit separately under Current Assets -> Securities ('Wertpapiere'). Under DRS 21 (for entities preparing a Cash Flow Statement), Cash Equivalents are short-term, highly liquid investments readily convertible to known cash amounts with original maturity of 3 months or less from acquisition date.",
+        "measurement": "EUR cash and bank balances are measured at nominal face value. Foreign currency cash balances are translated at the year-end mean spot rate (Devisenkassamittelkurs) under § 256a HGB (with both gains and losses recognized for demand/short-term accounts ≤1 year).",
+        "presentation": "Cash sits inside Current Assets near the bottom of the HGB Balance Sheet (increasing liquidity order). Bank overdrafts ('Kontokorrentkredite') MUST ALWAYS be presented within Liabilities to Banks ('Verbindlichkeiten gegenüber Kreditinstituten'), never netted against positive cash balances unless legal set-off exists with the same bank. In a DRS 21 Cash Flow Statement, on-demand bank overdrafts integral to cash management may be included as a negative component of the Cash Funds ('Finanzmittelfonds'); restricted cash balances (e.g., pledged escrow accounts) are excluded from the DRS 21 Cash Funds.",
+        "disclosures": "Entities preparing a DRS 21 Cash Flow Statement must reconcile the Cash Funds line item directly to Balance Sheet cash and disclose restrictions on cash availability. Non-listed standalone GmbHs/AGs exempt from Cash Flow Statements face no special cash-equivalent reconciliation footnote."
+      },
+      "REV": {
+        "ref": "HGB §§ 252(1)(4), 277(1) (Realisationsprinzip & BilRUG)",
+        "recognition": "HGB does NOT follow the IFRS 15 / ASC 606 5-step model! Revenue recognition is governed strictly by the statutory Realization Principle (Realisationsprinzip, § 252(1)(4) HGB): profits and revenues may be recognized ONLY when realized at the balance sheet date—meaning delivery of goods or completion of service performance and transfer of economic risk (Point-in-Time). Crucially, Percentage-of-Completion (PoC) accounting for uncompleted long-term construction or service contracts is PROHIBITED under HGB! Incomplete contracts remain in Work-in-Progress inventory at production cost until final acceptance (Abnahme), unless separable partial acceptances (Teilleistungen) are contractually agreed.",
+        "measurement": "Under § 277(1) HGB (broadened by BilRUG), Revenues ('Umsatzerlöse') comprise proceeds from selling, renting, or leasing products and providing services in ordinary activities, measured at invoice amount net of VAT, rebates, discounts, and price reductions. Anticipated losses on uncompleted customer contracts must be accrued immediately in full as an onerous-contract provision (Drohverlustrückstellung, § 249(1)). Discounting of routine >12-month customer financing components is rare unless explicitly structured as an interest-bearing loan.",
+        "presentation": "Presented at the top of the P&L as 'Umsatzerlöse'. Customer prepayments received prior to performance sit on the Liability side under 'Erhaltene Anzahlungen auf Bestellungen' (or may be deducted openly from Inventories on the Asset side under § 268(5) sentence 2!). Uncompleted work stays inside Inventories ('Unfertige Erzeugnisse, unfertige Leistungen').",
+        "disclosures": "Large corporations (§ 285 Nr. 4) must disclose a breakdown of Umsatzerlöse by field of activity and geographical markets. Medium and large entities also disclose significant extraordinary revenue items (§ 285 Nr. 31) and revenue-recognition/long-term WIP valuation policies (Small and Micro entities benefit from wide exemptions)."
+      },
+      "LEASES": {
+        "ref": "HGB § 246(1)(2) & BMF Tax Leasing Decrees (Leasing-Erlasse)",
+        "recognition": "Germany does NOT use the IFRS 16 / ASC 842 Right-of-Use (ROU) asset model! Under HGB § 246(1)(2), an asset is capitalized on the Balance Sheet strictly by its 'Economic Owner' (wirtschaftlicher Eigentümer). In practice, HGB adopts the Federal Ministry of Finance (BMF) Tax Leasing Decrees ('Leasing-Erlasse') to determine economic ownership: for standard full-payout leases, the LESSOR remains economic owner (keeping the lease 100% OFF-BALANCE-SHEET for the lessee!) as long as the non-cancellable basic lease term is between 40% and 90% of the asset's tax useful life and any purchase/renewal option is not set below expected market value. Only leases outside the 40%–90% window, bargain-option leases, or specialized assets (Spezialleasing) are capitalized by the lessee.",
+        "measurement": "For operating leases (where economic ownership stays with the lessor), the lessee simply expenses lease payments straight-line as incurred (no ROU asset, no lease liability, no interest split!). Where a lease transfers economic ownership to the lessee (finance lease), the lessee capitalizes the asset at the lessor's acquisition/manufacturing cost (or PV of minimum lease payments) and depreciates it over its tax/economic useful life while splitting lease payments into principal repayment and interest expense.",
+        "presentation": "Off-balance-sheet operating lease payments sit in Other Operating Expenses ('Sonstige betriebliche Aufwendungen'), directly reducing EBITDA and Balance Sheet debt. Capitalized finance leases sit inside Tangible Fixed Assets ('Sachanlagen') with corresponding debt in Other Liabilities ('Sonstige Verbindlichkeiten').",
+        "disclosures": "Medium and large corporations must disclose the total amount of future financial commitments from off-balance-sheet operating leases (Sonstige finanzielle Verpflichtungen, § 285 Nr. 3a HGB) in the Notes (grouped in aggregate, without requiring IFRS 16/ASC 842 maturity tables or discount-rate disclosures)."
+      },
+      "INV": {
+        "ref": "HGB §§ 253(1),(4),(5), 255(2) & 256",
+        "recognition": "Inventories ('Vorräte': raw materials, consumables, WIP, finished goods, merchandise, and prepayments on inventories) are recognized upon acquisition of economic ownership at purchase cost (Anschaffungskosten) or manufacturing cost (Herstellungskosten). Under HGB § 255(2), manufacturing cost MUST include direct materials, direct labor, special direct production costs, AND mandatory reasonable allocations of necessary material overhead, production overhead, and production-related depreciation (general admin and voluntary social/pension costs are optional; selling costs are strictly prohibited).",
+        "measurement": "HGB § 256 permits FIFO, LIFO, and Weighted Average Cost (plus group valuation for similar/low-value items under § 240(4)). Critically, subsequent measurement enforces the Strict Lower of Cost or Market Principle (strenges Niederstwertprinzip, § 253(4)): inventory MUST be written down to lower quoted/market value or lower realizable value (net of remaining completion and selling costs, verlustfreie Bewertung) even if the decline is only temporary! Under § 253(5), if the reasons for a prior write-down cease to exist, REVERSAL of the write-down up to original cost IS MANDATORY.",
+        "presentation": "Presented under Current Assets -> Vorräte (broken into 4 statutory sub-lines under § 266(2) B.I). Write-downs and reversals affect Cost of Materials / Inventory Changes (Total Cost P&L) or Cost of Sales (COS P&L); abnormal write-downs may sit separately under § 277(3).",
+        "disclosures": "Entities disclose cost-flow methods applied (FIFO, LIFO, Average), and—if LIFO yields a materially lower carrying value than market price at year-end—large/medium entities must disclose the difference (LIFO reserve equivalent) under § 284(2) Nr. 3 HGB."
+      },
+      "PPE": {
+        "ref": "HGB §§ 253(1),(3),(5), 255(1)–(3) & IDW RH HFA 1.016",
+        "recognition": "Tangible fixed assets ('Sachanlagen': land and buildings, technical equipment/machinery, other equipment/furniture, prepayments & assets under construction) are capitalized when economic ownership transfers for enduring business use. Low-value assets (GWG ≤ €800 net per item under § 6(2) EStG) are routinely expensed immediately in practice. Component depreciation is NOT mandatory under HGB (IDW RH HFA 1.016 allows it optionally only for physically separable components; major periodic overhauls cannot be accrued as provisions and are expensed unless representing asset replacement/expansion). Borrowing costs during construction (§ 255(3)) are an explicit accounting policy CHOICE (either expense or capitalize).",
+        "measurement": "HGB enforces the Strict Historical Cost Principle (Anschaffungskostenprinzip): upward revaluation above depreciated historical cost is STRICTLY PROHIBITED! Depreciation runs systematically (straight-line, declining balance where permitted, or units of production) over estimated useful life (often aligned with official tax AfA tables). Fixed assets follow the Softened Lower of Cost or Market Principle (gemildertes Niederstwertprinzip): unplanned write-downs apply ONLY if impairment is expected to be permanent, with mandatory reversal (§ 253(5)) upon recovery.",
+        "presentation": "Presented at the very top of the Balance Sheet under Fixed Assets -> Sachanlagen. Gains or losses on PPE disposal sit in Other Operating Revenues or Other Operating Expenses (Gesamtkostenverfahren) or functional lines.",
+        "disclosures": "Medium and large corporations must include a comprehensive Fixed Asset Movement Schedule (Anlagengitter, § 284(3) HGB) inside the Notes showing gross opening cost, additions, disposals, reclassifications, cumulative depreciation, annual depreciation, write-downs, and reversals per asset class (Small entities are exempt)."
+      },
+      "INTANG": {
+        "ref": "HGB §§ 248(2), 253(3), 255(2a) & 268(8)",
+        "recognition": "Acquired intangible fixed assets (concessions, industrial rights, software, licenses, purchased customer bases) MUST be capitalized at acquisition cost. Internally generated brands, mastheads, publishing titles, customer lists, and Research costs are STRICTLY PROHIBITED from capitalization (§ 248(2) sentence 2, § 255(2a)). Unique to HGB § 248(2) sentence 1, internally generated intangible fixed assets (specifically the Development phase of software, patents, or technologies) carry an explicit ACCOUNTING OPTION (Aktivierungswahlrecht): entities may choose to capitalize eligible development costs OR expense them as incurred—however, capitalizing internal development triggers a strict statutory dividend payout restriction (Ausschüttungssperre, § 268(8)) on the capitalized net amount (less deferred tax)!",
+        "measurement": "ALL intangible assets and purchased Goodwill MUST be carried at Cost and systematically amortized over finite useful lives (indefinite lives and upward revaluations are prohibited). Where the useful life of an internally generated intangible asset or purchased Goodwill cannot be reliably estimated in exceptional cases, HGB § 253(3) sentence 3–4 caps amortization strictly at 10 YEARS!",
+        "presentation": "Presented at the very top of the Balance Sheet under Fixed Assets -> Immaterielle Vermögensgegenstände (separating: self-created rights, purchased rights, Goodwill 'Geschäfts- oder Firmenwert', and prepayments). Amortization hits Depreciation/Amortization ('Abschreibungen').",
+        "disclosures": "Included in the Anlagengitter movement schedule (§ 284(3)); medium/large entities must disclose total R&D expenditure for the period and the capitalized portion (§ 285 Nr. 22), explain the useful life adopted for Goodwill (§ 285 Nr. 13), and disclose dividend-blocked reserves (§ 285 Nr. 28)."
+      },
+      "IMPAIR": {
+        "ref": "HGB § 253(3) s.5–6, § 253(4) & § 253(5)",
+        "recognition": "At every Balance Sheet date, entities test assets individually (Einzelbewertung, § 252(1)(3))—or at CGU level for Goodwill and bundled fixed assets—using a two-regime rule depending on Balance Sheet classification: Fixed Assets (Anlagevermögen) follow the Softened Lower of Cost or Market Principle (gemildertes Niederstwertprinzip, § 253(3) s.5), requiring an impairment write-down ONLY when the diminution in value is expected to be PERMANENT (voraussichtlich dauernde Wertminderung; temporary fluctuations are ignored except for an optional write-down election on Fixed Financial Assets). Current Assets (Umlaufvermögen) follow the Strict Lower of Cost or Market Principle (§ 253(4)), requiring immediate write-down for ANY value decline, temporary or permanent.",
+        "measurement": "Impairment is measured by comparing carrying amount against lower Fair Value / Net Realizable Value ('beizulegender Wert', determined via market price, replacement cost, or discounted future cash flows/income value—there is NO US GAAP undiscounted cash-flow screen!). Crucially, under § 253(5) sentence 1, if the reasons for an impairment write-down cease to exist in a subsequent year, REVERSAL up to depreciated historical cost IS MANDATORY—with ONE strict exception: impairment losses on purchased Goodwill CAN NEVER BE REVERSED (§ 253(5) sentence 2)!",
+        "presentation": "Unplanned impairment write-downs sit inside Depreciation & Amortization ('Abschreibungen') or Inventory/Material lines and must be disclosed separately in the P&L or Notes (§ 277(3)). Impairment reversals sit in Other Operating Revenues ('Sonstige betriebliche Erträge').",
+        "disclosures": "Medium and large entities must disclose unplanned write-downs and reversals separately by asset class in the Notes and Anlagengitter (§ 277(3), § 284(3))."
+      },
+      "INV_PROP": {
+        "ref": "HGB §§ 253(1),(3), 266(2) A.II (No Separate Standard)",
+        "recognition": "HGB has NO separate Investment Property standard (unlike IAS 40, UK FRS 102 Sec 16, or Polish UoR). Land and buildings held by non-financial companies to earn rental income or for capital appreciation are classified together with own-use real estate inside Tangible Fixed Assets ('Grundstücke, grundstücksgleiche Rechte und Bauten') under § 266(2) A.II.",
+        "measurement": "Because rental properties fall under HGB fixed-asset rules, they MUST be measured under the depreciated Historical Cost Model (§ 253(1),(3)) and systematically depreciated over useful life. Measuring investment real estate at Fair Value through P&L or OCI is STRICTLY PROHIBITED under HGB! Impairment is recognized only for expected permanent value declines (§ 253(3) s.5).",
+        "presentation": "Presented inside Tangible Fixed Assets ('Sachanlagen') on the Balance Sheet, with depreciation in Depreciation Expense and rental income in Revenues / Other Operating Revenues.",
+        "disclosures": "Standard Anlagengitter fixed asset movement disclosures (§ 284(3)) apply; there is no HGB statutory requirement to appraise or disclose the Fair Value of rental real estate in the Notes."
+      },
+      "FIN_INST": {
+        "ref": "HGB §§ 253(1),(3),(4), 254 (Bewertungseinheiten)",
+        "recognition": "HGB has NO IFRS 9 or US CECL framework! Financial assets (shares, loans, bonds, trade receivables) are recognized at Historical Cost upon transfer of economic ownership. For derivatives (FX forwards, interest rate swaps), HGB applies strict imparity: derivatives with POSITIVE fair value are NEVER recognized on the Balance Sheet (off-balance-sheet pending transaction!), whereas derivatives with NEGATIVE fair value require accruing a Provision for Pending Losses (Drohverlustrückstellung, § 249(1))—UNLESS designated inside a formal Valuation Unit / Hedge (§ 254 HGB, Bewertungseinheit).",
+        "measurement": "Non-bank debt and equity securities are measured strictly at Cost (upward fair value revaluation above cost is prohibited, even for trading or AFS equities!). Fixed financial assets are written down for permanent impairment (with an option for temporary impairment); current securities and trade receivables use Strict Lower of Cost or Market. Trade receivables impairment uses specific bad-debt write-downs (Einzelwertberichtigung) plus an empirical general credit-risk allowance (Pauschalwertberichtigung, IDW RS BFA/HFA)—there is NO Day-1 forward-looking IFRS 9/CECL calculation on performing loans unless an entity voluntarily adapts empirical loss rates. Under § 254 hedging (Bewertungseinheit), offsetting gains/losses of hedged item and derivative may be frozen (Einfrierungsmethode) or netted (Durchbuchungsmethode).",
+        "presentation": "Investments split Fixed Financial Assets ('Finanzanlagen') vs. Current Securities ('Wertpapiere'). Trade receivables ('Forderungen aus Lieferungen und Leistungen') sit net of allowances in Current Assets. Derivative loss provisions sit in Provisions ('Sonstige Rückstellungen').",
+        "disclosures": "Medium and large entities disclose financial instruments carried above fair value without write-down (§ 285 Nr. 18), nature and fair value of derivatives not carried at fair value (§ 285 Nr. 19), and valuation units under § 285 Nr. 23."
+      },
+      "PROV": {
+        "ref": "HGB §§ 249, 253(1)–(2)",
+        "recognition": "HGB § 249 mandates a broad statutory list of Provisions ('Rückstellungen'): (1) uncertain liabilities (Ungewisse Verbindlichkeiten—probable >50% legal or constructive obligations), (2) anticipated losses from pending contracts (Drohverlustrückstellungen, e.g., onerous customer or lease contracts), (3) non-legally-binding warranty obligations (Kulanzrückstellungen), and (4) uniquely, mandatory internal expense provisions for omitted maintenance completed within the FIRST 3 MONTHS of the following fiscal year (§ 249(1) s.2 Nr. 1) and omitted waste disposal within 12 months! Arbitrary general expense reserves were abolished by BilMoG.",
+        "measurement": "Measured at the settlement amount required according to prudent business judgment, explicitly incorporating expected future price and cost increases (Erfüllungsbetrag, § 253(1) s.2). Provisions with a remaining term EXCEEDING 1 YEAR MUST BE DISCOUNTED (§ 253(2)) using official average market interest rates published monthly by the Deutsche Bundesbank (7-year historical average rate for general provisions!).",
+        "presentation": "Presented on the Liability side under Provisions ('Rückstellungen'), strictly separated into three statutory lines (§ 266(3) B): (1) Pension provisions, (2) Tax provisions, and (3) Other provisions. Discount unwinding and rate-change effects MUST be presented in the Financial Result ('Zinsaufwendungen' / 'Zinserträge', § 277(5)).",
+        "disclosures": "Medium and large corporations must explain 'Other provisions' in the Notes if material and not separately shown on the Balance Sheet (§ 285 Nr. 12 HGB)—unlike UK/PL, HGB does not mandate a full numeric movement rollforward table for all general provisions."
+      },
+      "EMP_BEN": {
+        "ref": "HGB §§ 249(1), 253(1)–(2), Art. 28 & 67 EGHGB",
+        "recognition": "Short-term employee obligations (unused annual leave 'Urlaubsrückstellungen', overtime, bonuses, 13th-month pay) and long-term jubilee/partial-retirement awards must be accrued in full as staff render service. Direct Defined Benefit pension commitments (Direktzusagen) require recognizing a Pension Provision (Pensionsrückstellung) on the Balance Sheet—HOWEVER, under Art. 28 EGHGB, indirect pension promises (via Unterstützungskassen, Pensionsfonds, or pre-1987 commitments) may legally remain OFF-BALANCE-SHEET (disclosed only as a shortfall in the Notes)!",
+        "measurement": "Direct pension obligations are actuarially measured (Projected Unit Credit or Modified Entry Age Normal) incorporating future salary and pension trends, and discounted using the official 10-YEAR average market interest rate published by the Deutsche Bundesbank (§ 253(2) sentence 1—historically diverging materially from spot AA corporate bond yields!). Crucially, ALL actuarial gains and losses and discount-rate effects flow IMMEDIATELY through Profit or Loss (HGB has NO OCI mechanism for pensions!). Plan assets legally ring-fenced from creditors (CTA structures) are measured at Fair Value and netted against the pension obligation under § 246(2) sentence 2 (triggering a § 268(8) dividend block on net asset surpluses).",
+        "presentation": "Presented under Provisions -> 'Rückstellungen für Pensionen und ähnliche Verpflichtungen'. Service cost sits in Personnel Expenses ('Personalaufwand'), while interest unwinding and discount-rate fluctuations sit in Financial Result (§ 277(5)).",
+        "disclosures": "Entities disclose the actuarial method, discount rate, salary/pension growth rates, mortality tables, gross obligation vs. Fair Value of netted CTA plan assets (§ 285 Nr. 24–25), Art. 28 EGHGB off-balance-sheet pension shortfalls, and the statutory 10-year vs. 7-year Bundesbank discount-rate dividend-blocked difference (§ 253(6))."
+      },
+      "SBP": {
+        "ref": "HGB (No Domestic SBP Standard; Cash Accrual Only)",
+        "recognition": "HGB contains NO accounting standard equivalent to IFRS 2 or US ASC 718! For true equity-settled share-based payment awards (such as stock options or RSUs settled by issuing new AG shares or granted directly by a foreign parent with no cash recharge), HGB recognizes ZERO compensation expense in the Income Statement and makes NO equity reserve entry (treated purely as a shareholder-level dilution event). Only CASH-SETTLED virtual share / SAR awards ('Phantom Stocks' / VSOPs) create a binding corporate payment obligation and must be accrued as Other/Personnel Provisions under § 249(1) HGB.",
+        "measurement": "Cash-settled SAR or virtual-share obligations are accrued pro-rata over the vesting/service period based on estimated settlement value (typically intrinsic value or expected exit payout, rather than Black-Scholes time value unless contractually embedded) and remeasured through Personnel Expenses at each Balance Sheet date until paid. If a German subsidiary is legally invoiced (recharged) by a parent for parent stock grants, the recharge liability is expensed as personnel cost.",
+        "presentation": "Cash-settled obligations sit in Other Provisions ('Sonstige Rückstellungen') with the periodic expense inside Personnel Expenses ('Löhne und Gehälter'). Equity-settled awards have zero face impact on Balance Sheet or P&L.",
+        "disclosures": "No IFRS 2-style option-pricing input tables are required in non-listed HGB Notes; share capital option authorizations/contingent capital (Bedingtes Kapital) are disclosed under AG/GmbH equity disclosures (§ 160 AktG)."
+      },
+      "TAX": {
+        "ref": "HGB §§ 274, 274a Nr. 5 & DRS 18",
+        "recognition": "Entities recognize current corporate tax (Körperschaftsteuer) and municipal trade tax (Gewerbesteuer) liabilities in Tax Provisions ('Steuerrückstellungen'). Deferred taxes (Latente Steuern) follow the Balance Sheet temporary-difference concept (§ 274 HGB), covering differences between HGB carrying amounts and tax bases plus usable tax loss carryforwards expected to reverse/offset within the NEXT 5 YEARS. CRITICAL EXEMPTIONS & OPTIONS: (1) Small (§ 267(1)) and Micro (§ 267a) corporations are legally EXEMPT from deferred taxes (§ 274a Nr. 5); and (2) under § 274(1) sentence 2, if total DTAs exceed total DTLs (Aktivüberhang), recognizing that net DTA is an explicit ACCOUNTING OPTION (Aktivierungswahlrecht—many German companies elect NOT to capitalize net DTAs, as capitalizing triggers a § 268(8) dividend payout block!).",
+        "measurement": "Measured using entity-specific combined corporate + solidarity surcharge + trade tax rates (~30% combined average) enacted or substantively enacted at the reporting date. Discounting of deferred taxes is strictly PROHIBITED (§ 274(2)).",
+        "presentation": "Unique to HGB § 274(1) sentence 3, entities have an explicit choice to present DTA and DTL either NET (showing a single net DTA 'Aktive latente Steuern' at the bottom of Assets or net DTL 'Passive latente Steuern' at the bottom of Equity/Liabilities) OR GROSS (showing DTA and DTL separately on opposite sides of the Balance Sheet).",
+        "disclosures": "Medium and large corporations must disclose which temporary differences or loss carryforwards gave rise to deferred taxes and the tax rates used (§ 285 Nr. 29)—even if they elected NOT to capitalize a net DTA! Capitalized net DTAs also trigger dividend-block disclosure under § 285 Nr. 28."
+      }
+    },
     "ES": {},
     "AT": {},
     "PT": {},
@@ -1347,6 +1479,516 @@
           "Compute full ASC 740 Deferred Tax Assets and Liabilities from scratch for all GAAP-to-tax temporary differences (including those created by bridge adjustments like Leases, CECL, and Goodwill) if the Polish entity used Art. 37(10) opt-out or Estonian CIT.",
           "Gross up Polish Net DTAs into Gross DTA minus contra Valuation Allowance for US footnotes, and net DTA against DTL within the same Polish CIT taxpayer into a single Non-Current Balance Sheet line (ASU 2015-17).",
           "Evaluate uncertain Polish CIT positions (transfer pricing, WHT, NKUP risks) under ASC 740's 2-step >50% model, and compile ASU 2023-09 cash taxes paid disaggregated by jurisdiction (>5% threshold)."
+        ]
+      }
+    },
+    "US_DE": {
+      "FS_PRES": {
+        "overall": 4,
+        "substanceSummary": "US GAAP (ASC 205, 220, 225, 230, SEC Reg S-X) and German GAAP (HGB §§ 242-278, DRS 21) differ fundamentally in statement architecture, liquidity ordering, Cash Flow exemptions, and statutory language/currency. US GAAP uses flexible layouts ordered by decreasing liquidity (Cash and Current Liabilities first), functional Income Statements (with natural-expense footnote disaggregation from FY2027 under ASU 2024-03), and mandatory Cash Flow Statements where interest paid and received are strictly Operating Cash Flows. German HGB mandates rigid § 266 Balance Sheets ordered by increasing liquidity (Fixed Assets and Equity first), requires statutory accounts strictly in German and EUR (§ 244), commonly uses the Total Cost Method P&L (§ 275(2)), and exempts all non-listed standalone corporations from Cash Flow and Equity Statements (while DRS 21 allows placing interest paid in Financing or Operating). Going concern look-forward also differs: 12 months from FS issuance date (US) versus 12 months from Balance Sheet date (Germany).",
+        "bridgeAdjustments": [
+          "Reformat the German § 266 Balance Sheet from increasing liquidity (Anlagevermögen first, Eigenkapital first) to US GAAP decreasing liquidity (Cash first, Current Liabilities first).",
+          "Convert a German Total Cost Method P&L (§ 275(2) Gesamtkostenverfahren, showing Changes in Inventory and Own Work Capitalized) into a US GAAP functional Income Statement (COGS, SG&A, R&D), and reclassify non-operating items out of German Other Operating lines.",
+          "Prepare a complete Statement of Cash Flows and Statement of Changes in Equity from underlying ledgers for non-listed German subsidiaries (which are exempt under HGB); if DRS 21 was prepared, reclassify interest paid from Financing to Operating Cash Flows under ASC 230.",
+          "Translate EUR statutory figures into USD under ASC 830 and extend going-concern documentation through the US FS issuance date."
+        ]
+      },
+      "POLICIES": {
+        "overall": 4,
+        "substanceSummary": "Major divergence exists on retrospective restatement of comparative periods. Under US ASC 250, voluntary accounting policy changes (requiring preferability) and corrections of material prior-period errors MUST be applied retrospectively by restating all comparative columns and adjusting opening retained earnings of the earliest period shown. Under German HGB, approved statutory prior-year comparative columns are NOT restated (unless void under § 256 AktG); instead, voluntary policy changes and prior-period error corrections discovered after adoption are posted directly inside the CURRENT year's P&L (typically Other Operating lines with Note explanations), distorting current-year US earnings if left unadjusted. Subsequent events windows also differ: ASC 855 runs through FS issuance/availability date, whereas HGB adjusting events run through preparation/adoption.",
+        "bridgeAdjustments": [
+          "Identify any prior-period error corrections or policy-change catch-ups recorded inside current-year German Other Operating Revenues/Expenses; strip them out of current-year P&L and restate prior-year US comparative columns and opening Retained Earnings (ASC 250).",
+          "Document explicit preferability under ASC 250 for any voluntary policy change.",
+          "Extend subsequent-events review from German FS preparation/adoption through the US GAAP issuance or availability-to-issue date (ASC 855)."
+        ]
+      },
+      "SEG_RP": {
+        "overall": 4,
+        "substanceSummary": "US ASC 280 (and ASU 2023-07) mandates management-approach CODM operating segment disclosures (including significant segment expenses and CODM title) for Public Business Entities (private US entities exempt). German HGB requires DRS 28 segment reporting only for capital-market-oriented entities and groups, limiting standalone Large corporations to activity/geography revenue splits (§ 285 Nr. 4). Related-party rules diverge sharply: US ASC 850 applies to all entities with zero wholly owned exemption and requires disclosing all related-party transactions (even arm's-length or zero charge) while excluding routine executive compensation. German § 285 Nr. 21 discloses ONLY material transactions NOT at arm's length, explicitly exempts wholly owned group subsidiaries, and separately discloses Managing Director/Board remuneration (§ 285 Nr. 9).",
+        "bridgeAdjustments": [
+          "Build CODM operating segment schedules (including ASU 2023-07 significant segment expenses) from management reporting if the German subsidiary is part of a US public registrant.",
+          "Extract ALL related-party and intercompany transactions, balances, and parent guarantees (including arm's-length dealings and wholly owned group dealings exempted under § 285 Nr. 21) for US ASC 850 disclosures.",
+          "Exclude routine Managing Director payroll (§ 285 Nr. 9) from general ASC 850 related-party transaction footnotes."
+        ]
+      },
+      "BUS_COMB": {
+        "overall": 4,
+        "substanceSummary": "While both apply acquisition accounting for consolidated business combinations (German UmwG § 24 also allows book-value carryover in standalone legal mergers), five core rules diverge: (1) ASC 805 expenses legal and advisory transaction costs immediately, whereas HGB § 255(1) capitalizes acquisition costs into deal cost; (2) ASC 805 remeasures liability earn-outs through Net Income, whereas HGB adjusts acquisition cost and Goodwill; (3) ASC 805 measures NCI strictly at acquisition-date Fair Value (100% Full Goodwill), whereas HGB § 307 measures NCI at proportionate net assets (Partial Goodwill); (4) ASC 805 prohibits amortizing public Goodwill (annual impairment test), whereas HGB § 253(3) amortizes all Goodwill (max 10 years if life unreliable); and (5) ASC 805 books bargain purchase gains to Day-1 Net Income, whereas HGB § 309(2) defers Negative Goodwill below Equity.",
+        "bridgeAdjustments": [
+          "Reverse German capitalized acquisition advisory, legal, and valuation fees out of Goodwill/Investment cost and expense them directly to P&L (Dr Merger Expense / Cr Goodwill or Retained Earnings) for US GAAP.",
+          "Reclassify post-acquisition earn-out adjustments out of Goodwill into US GAAP Net Income.",
+          "Remeasure Non-Controlling Interest from proportionate net assets (Partial Goodwill) to full Fair Value (Full Goodwill) and reverse accumulated German Goodwill amortization (Dr Goodwill / Cr Amortization Expense & Retained Earnings) for US public reporting.",
+          "Release German Negative Goodwill ('Unterschiedsbetrag aus der Kapitalkonsolidierung') directly into Day-1 Net Income (or opening Retained Earnings) under ASC 805, and step up UmwG carryover legal mergers to Fair Value where not under common control."
+        ]
+      },
+      "CONSOL": {
+        "overall": 4,
+        "substanceSummary": "US GAAP (ASC 810, ASC 323) uses a two-tier consolidation test (VIE power-plus-economics model first, then >50% Voting Interest) and provides NO small-group or intermediate-parent consolidation exemptions. German HGB (§§ 290-293) uses a single control model (including SPE risk/reward majority under § 290(2)(4)), grants generous Small Group exemptions (§ 293: €25m net / €30m gross assets, €50m net / €60m gross revenue, 250 FTE) and EU/equivalent sub-group exemptions (§§ 291-292). For Joint Ventures, US ASC 323 mandates the Equity Method (with ASU 2023-05 fair value upon formation), whereas German § 310 (DRS 27) grants an explicit choice between Proportionate Consolidation and the Equity Method.",
+        "bridgeAdjustments": [
+          "Consolidate line-by-line under ASC 810 any German sub-group or parent that utilized HGB § 291, § 292, or § 293 consolidation exemptions.",
+          "Screen German leasing/financing SPEs and common-control arrangements under ASC 810 VIE rules (power plus economics).",
+          "Unwind any German Joint Venture using Proportionate Consolidation (§ 310 / DRS 27) into a single net Equity Method investment and share-of-income line under ASC 323 (applying fair value on new JV formations per ASU 2023-05)."
+        ]
+      },
+      "FX": {
+        "overall": 4,
+        "substanceSummary": "Two major substantive divergences separate ASC 830 from HGB §§ 244, 256a, and 308a. First, ASC 830 determines Functional Currency objectively from primary economic cash flows (allowing a German subsidiary to have a USD or CHF functional currency), whereas HGB § 244 strictly requires maintaining statutory books in EUR. Second, on year-end monetary remeasurement, ASC 830 symmetrically recognizes both unrealized FX gains and losses in Net Income regardless of maturity, whereas HGB § 256a sentence 2 enforces the Imparity Principle: for monetary items maturing in MORE THAN 1 YEAR, unrealized FX losses hit P&L immediately, while unrealized FX GAINS ARE STRICTLY PROHIBITED! (Both frameworks recycle cumulative translation differences upon subsidiary disposal).",
+        "bridgeAdjustments": [
+          "Determine the German subsidiary's true functional currency under ASC 830; if USD or non-EUR, remeasure statutory EUR ledgers into functional currency via the Temporal Method before consolidating.",
+          "Identify all long-term (>1 year) foreign-currency receivables, loans, and liabilities on the German Balance Sheet and recognize previously blocked unrealized FX gains directly into US GAAP Net Income (reversing the HGB § 256a asymmetry).",
+          "Verify consistent recycling of cumulative translation reserves into Net Income upon disposal of foreign subsidiaries."
+        ]
+      },
+      "HYPERINF": {
+        "overall": 4,
+        "substanceSummary": "Under ASC 830, US GAAP requires remeasuring subsidiaries in hyperinflationary economies (cumulative 3-year inflation ~100%+) directly into USD using the Temporal Method (historical USD rates for non-monetary items, closing rates for monetary items, remeasurement gain/loss in Net Income, and zero price-level indexing). German DRS 25 provides an explicit policy choice between (1) IAS 29-style general price-level inflation indexing prior to closing-rate EUR translation, OR (2) Temporal Method historical-rate remeasurement without inflation indexing.",
+        "bridgeAdjustments": [
+          "If the German group elected the DRS 25 inflation-indexed closing-rate method, strip out all price-level index restatements and net monetary gain/loss, and remeasure historical local-currency accounts directly into USD via the ASC 830 Temporal Method.",
+          "If the German group elected the DRS 25 Temporal Method, align historical exchange-rate anchors directly to USD rather than EUR."
+        ]
+      },
+      "CASH_EQ": {
+        "overall": 2,
+        "substanceSummary": "Both ASC 305/230 and DRS 21 define cash equivalents using a 3-month original maturity rule and present bank overdrafts as Liabilities on the Balance Sheet. Key differences appear in Cash Flow reconciliations: US GAAP (ASU 2016-18) requires including Restricted Cash in the beginning-to-ending Cash Flow reconciliation and treats all bank overdraft movements as Financing Cash Flows; German DRS 21 excludes restricted cash from the Cash Funds ('Finanzmittelfonds') and permits netting integral on-demand overdrafts inside Cash Funds.",
+        "bridgeAdjustments": [
+          "Include German restricted cash deposits (excluded under DRS 21) in the beginning-to-ending total cash reconciliation on the US Statement of Cash Flows (ASU 2016-18), presenting them separately as Restricted Cash on the Balance Sheet.",
+          "Remove integral on-demand bank overdrafts from German DRS 21 Cash Funds and classify overdraft changes strictly within US Financing Cash Flows (ASC 230).",
+          "Move Cash and Cash Equivalents from the bottom of the German Current Assets section to line 1 of the US Balance Sheet."
+        ]
+      },
+      "REV": {
+        "overall": 5,
+        "substanceSummary": "Fundamental divergence! US GAAP (ASC 606) applies the 5-step SSP control-transfer model, recognizing revenue over time for custom/service/construction contracts whenever control transfers continuously or the asset has no alternative use plus enforceable right to payment. German HGB strictly enforces the Realization Principle (§ 252(1)(4)) and PROHIBITS Percentage-of-Completion (PoC) accounting: long-term construction and service contracts stay in WIP Inventory at production cost until final customer acceptance (Abnahme), with zero profit recognized until completion (while anticipated losses hit P&L immediately). ASC 606 also requires unbundling multi-element contracts by SSP, estimating constrained variable consideration, imputing >12-month financing components, and disclosing RPO backlogs.",
+        "bridgeAdjustments": [
+          "Convert German uncompleted construction, engineering, and multi-period service contracts sitting in WIP Inventory ('Unfertige Leistungen') to Percentage-of-Completion / over-time revenue recognition under ASC 606 where criteria are met (Dr Contract Asset / Cr Revenue and COGS).",
+          "Unbundle multi-element German contracts (e.g., hardware + installation + maintenance) using relative Standalone Selling Prices (SSP) and re-time revenue recognition.",
+          "Reclassify customer advances deducted openly from German Inventories (§ 268(5) s.2) back to gross Liabilities (Contract Liabilities) and net Contract Assets/Liabilities per contract.",
+          "Estimate variable consideration under ASC 606's constraint, impute significant financing components (>12 months), and compile public RPO backlog disclosures."
+        ]
+      },
+      "LEASES": {
+        "overall": 5,
+        "substanceSummary": "Total Balance Sheet divergence! US ASC 842 requires lessees to capitalize virtually all leases >12 months on the Balance Sheet as separate Operating vs. Finance Right-of-Use (ROU) Assets and Lease Liabilities (with no low-value exemption; Operating leases book a single straight-line expense inside Operating Income, while Finance leases split D&A and Interest). Conversely, German HGB § 246(1)(2) follows Economic Ownership and BMF Tax Leasing Decrees (40%-90% useful-life rule): virtually all standard office, warehouse, fleet, and machinery operating leases stay 100% OFF-BALANCE-SHEET in Germany, expensed straight-line in Other Operating Expenses!",
+        "bridgeAdjustments": [
+          "Build a complete lease register from German § 285 Nr. 3a financial-commitment records and capitalize all off-balance-sheet leases >12 months (real estate, vehicles, equipment) as ROU Assets and Lease Liabilities under ASC 842 using the Incremental Borrowing Rate (or risk-free rate for private US entities).",
+          "For ASC 842 Operating leases, retain straight-line lease expense in Operating Income and plug ROU amortization (Straight-Line Cost minus Lease Interest); for ASC 842 Finance leases, remove HGB rent from Other Operating Expenses and record straight-line ROU D&A plus Interest below EBITDA.",
+          "Separate Operating and Finance ROU Assets/Liabilities on the Balance Sheet and prepare ASC 842 maturity and weighted-average disclosures."
+        ]
+      },
+      "INV": {
+        "overall": 3,
+        "substanceSummary": "Both US ASC 330 and HGB § 256 permit FIFO, Weighted Average, and LIFO cost flows, and both require mandatory allocation of normal-capacity production overhead into manufacturing cost. However, two clear measurement differences exist: (1) US ASC 330 strictly prohibits reversing NRV inventory write-downs (freezing the lower basis permanently), whereas German HGB § 253(5) requires reversing prior write-downs up to original cost whenever market values recover; and (2) HGB § 253(4) enforces Strict Lower of Cost or Market based on year-end replacement/market prices (including raw materials even if finished goods sell above cost, unless narrow exceptions apply), whereas ASC 330 tests raw materials against NRV of finished goods unless LIFO/RIM applies.",
+        "bridgeAdjustments": [
+          "Eliminate any German inventory write-down reversals credited to Other Operating Revenues under HGB § 253(5) (Dr Retained Earnings or COGS / Cr Inventory), keeping written-down US inventory frozen at its lowest historical carrying value.",
+          "Review German raw-material market write-downs where finished goods remain profitable above cost, reversing unnecessary write-downs for FIFO/Weighted Average under ASC 330.",
+          "Reclassify German inventory write-downs into Cost of Goods Sold (COGS) for US GAAP."
+        ]
+      },
+      "PPE": {
+        "overall": 2,
+        "substanceSummary": "Own-use PPE is closely aligned because both US ASC 360 and German HGB § 253 strictly mandate the Historical Cost Model (prohibiting upward revaluation) and prohibit accruing future major maintenance provisions. Remaining practical gaps center on: (1) borrowing costs during construction—mandatory capitalization under ASC 835-20 versus optional policy choice under HGB § 255(3); (2) immediate expensing of German low-value assets (GWG up to €800 net per item under tax rules) if material in aggregate under US GAAP; (3) Asset Retirement Obligations (ASC 410-20 capitalized at PV at inception vs. German ratable accumulation over service period via § 249 provisions); and (4) tax-motivated AfA useful lives versus true economic useful lives.",
+        "bridgeAdjustments": [
+          "Capitalize qualifying construction-period borrowing costs for US GAAP (ASC 835-20) if the German entity elected HGB § 255(3)'s option to expense construction interest.",
+          "Adjust German Asset Retirement Obligations (accumulated ratably) to full Day-1 Present Value capitalized into PPE cost (ASC 410-20), and check whether German tax AfA lives or GWG €800 write-offs distort US GAAP economic depreciation.",
+          "Reclassify German PPE disposal gains/losses from Other Operating Revenues/Costs into US Operating Income."
+        ]
+      },
+      "INTANG": {
+        "overall": 4,
+        "substanceSummary": "Three major gaps divide US ASC 350/730 from German HGB §§ 248(2), 253(3), 255(2a): (1) R&D—ASC 730 expenses all non-software R&D as incurred (capitalizing software mid-project post-feasibility under ASC 350-40/985-20), whereas HGB § 248(2) grants an option to capitalize ALL qualifying internal development assets (patents, prototypes, software) while expensing research; (2) Goodwill—ASC 350 prohibits amortizing public Goodwill (annual impairment testing; private PCC 10-year election), whereas HGB § 253(3) amortizes all Goodwill (capped at 10 years if life unreliable); and (3) Indefinite-lived intangibles—permitted under ASC 350, prohibited under HGB (all finite-lived).",
+        "bridgeAdjustments": [
+          "Write off German capitalized non-software development assets (§ 248(2)) to R&D Expense (or Opening Retained Earnings) and reverse related amortization for US GAAP.",
+          "Assess internal-use software and cloud implementation spend against ASC 350-40 capitalization rules (especially if the German entity elected NOT to capitalize internal intangibles under § 248(2)!).",
+          "Reverse accumulated German Goodwill amortization (Dr Goodwill / Cr Amortization Expense & Retained Earnings) for US public reporting, restore indefinite lives on qualifying trademarks, and run ASC 350 impairment tests."
+        ]
+      },
+      "IMPAIR": {
+        "overall": 5,
+        "substanceSummary": "Opposite frameworks for recoverability testing and reversals! US ASC 360-10 uses a 2-step test for long-lived Asset Groups: Step 1 compares carrying value to UNDISCOUNTED future cash flows (zero impairment if undiscounted cash flows equal or exceed carrying value, even if Fair Value is lower); Step 2 writes down to Fair Value only if Step 1 fails, and ALL impairment reversals (PPE, intangibles, goodwill) are strictly prohibited. German HGB § 253(3) tests Fixed Assets only for expected PERMANENT diminution (gemildertes Niederstwertprinzip) against Fair Value/discounted value, tests Current Assets for any decline, and MANDATES reversing all prior impairments up to depreciated cost upon recovery (§ 253(5))—except purchased Goodwill.",
+        "bridgeAdjustments": [
+          "Re-test German impaired Fixed Assets under ASC 360 Step 1 Undiscounted Cash Flows: if undiscounted cash flows exceed historical depreciated cost, reverse the German impairment loss for US GAAP and catch up depreciation.",
+          "Eliminate all German impairment reversals credited to Other Operating Revenues under § 253(5), keeping impaired US assets frozen at their written-down basis.",
+          "Reclassify allowable impairment charges from German 'Abschreibungen' into appropriate US functional Operating Expenses."
+        ]
+      },
+      "INV_PROP": {
+        "overall": 1,
+        "substanceSummary": "Virtually identical! Neither US GAAP (outside specialized ASC 946 Investment Companies) nor German HGB has a standalone Investment Property standard. Both classify land and buildings held to earn rental income or for capital appreciation inside Tangible Fixed Assets (PPE) and strictly mandate the depreciated Historical Cost Model—prohibiting fair-value measurement through P&L or OCI.",
+        "bridgeAdjustments": [
+          "No conceptual Investment Property valuation bridge is required; align only underlying PPE useful lives, borrowing-cost capitalization, and ASC 360 impairment tests."
+        ]
+      },
+      "FIN_INST": {
+        "overall": 5,
+        "substanceSummary": "Total divergence across credit losses, equity valuation, and derivatives! US ASC 326 (CECL) mandates Day-1 Lifetime Expected Credit Losses on all performing receivables, contract assets, and loans; ASC 321 mandates FVTPL for all quoted equity securities; and ASC 815 puts ALL derivatives on the Balance Sheet at Fair Value. German HGB keeps non-bank debt and equity securities strictly at Historical Cost (prohibiting upward fair-value gains!), uses specific plus empirical general bad-debt allowances (no Day-1 CECL), and keeps positive-value derivatives 100% OFF-BALANCE-SHEET (accruing only negative fair values as Drohverlustrückstellung unless hedged under § 254 Bewertungseinheiten).",
+        "bridgeAdjustments": [
+          "Calculate and record a Day-1 Lifetime CECL credit loss allowance (ASC 326) across performing German trade receivables and loans (Dr Credit Loss Expense / Cr Allowance for Credit Losses).",
+          "Remeasure German marketable equity securities from Historical Cost to Fair Value through US Net Income (ASC 321), and split US debt portfolios into HTM (Amortized Cost), AFS (FVOCI), or Trading (FVTPL) under ASC 320.",
+          "Recognize ALL standalone and embedded derivatives (both positive assets and negative liabilities) on the Balance Sheet at Fair Value under ASC 815, and verify strict ASC 815 hedge documentation to replace German § 254 Bewertungseinheiten."
+        ]
+      },
+      "PROV": {
+        "overall": 4,
+        "substanceSummary": "Four material differences separate US ASC 450 from German HGB §§ 249 and 253: (1) Probability trigger—ASC 450 requires ~70%-80%+ likelihood ('Probable'), whereas HGB accrues at >50% (plus pending onerous-contract losses); (2) Prohibited HGB internal provisions—HGB mandates accruing deferred maintenance completed within 3 months post-year-end (§ 249(1) s.2 Nr. 1) and non-legal Kulanz warranties, both strictly banned under US GAAP; (3) Range math—ASC 450 accrues the Minimum of an equally likely range, whereas HGB uses best estimate/Midpoint; and (4) Discounting—ASC 450 rarely discounts loss contingencies (outside AROs), whereas HGB § 253(2) mandates discounting all provisions >1 year at 7-year average Bundesbank rates (routing unwinding to Interest Expense).",
+        "bridgeAdjustments": [
+          "Derecognize German 3-month deferred-maintenance provisions (§ 249(1) s.2 Nr. 1), non-constructive Kulanz provisions, and 51%-74% litigation contingencies (moving the latter to ASC 450 Reasonably Possible footnotes).",
+          "Adjust equally likely range accruals to Minimum (ASC 450) and strip out HGB Bundesbank discounting where cash-flow timing/amounts are uncertain.",
+          "Reclassify remaining German Provisions into Current/Non-Current Accrued Liabilities and map discount unwinding appropriately."
+        ]
+      },
+      "EMP_BEN": {
+        "overall": 4,
+        "substanceSummary": "Both US ASC 710/715 and German HGB accrue short-term unused vacation and bonuses, yet Defined Benefit pension accounting diverges sharply across four dimensions: (1) Off-balance-sheet pensions—German Art. 28 EGHGB allows omitting indirect pension funds (Unterstützungskassen) from the Balance Sheet, whereas ASC 715 requires booking ALL DB plan net funded status on-BS; (2) Discount rate—ASC 715 uses current spot AA corporate bond yields, whereas HGB § 253(2) uses the 10-year historical average Bundesbank rate; (3) P&L vs. OCI—ASC 715 uses Expected Return on Plan Assets and defers actuarial gains/losses in OCI with 10% corridor recycling, whereas HGB runs ALL actuarial gains/losses and rate-change shocks directly through P&L with zero OCI; and (4) Income geography—ASC 715 (ASU 2017-07) keeps only Service Cost in Operating Income.",
+        "bridgeAdjustments": [
+          "Bring any off-balance-sheet German indirect pension obligations (Art. 28 EGHGB) onto the US Balance Sheet at full PBO minus Fair Value of Plan Assets.",
+          "Revalue German pension liabilities (PBO) using current spot AA corporate bond yields under ASC 715 instead of the 10-year Bundesbank average rate, and recalculate Net Periodic Benefit Cost using Expected Return on Plan Assets.",
+          "Reclassify German actuarial gains/losses and discount-rate shocks out of P&L into US Other Comprehensive Income (applying 10% corridor amortization), and ensure only Service Cost sits in US Operating Income (ASU 2017-07)."
+        ]
+      },
+      "SBP": {
+        "overall": 5,
+        "substanceSummary": "Total divergence for equity-settled stock compensation! US ASC 718 mandates recognizing grant-date Fair Value compensation expense over the vesting period for all equity-settled awards (options, RSUs, PSUs, ESPPs), explicitly requiring push-down expense in subsidiary books even when a parent settles shares without recharge. German HGB has NO Share-Based Payment standard and recognizes ZERO P&L expense or equity credit for equity-settled awards. For cash-settled SARs/virtual shares (VSOPs), HGB accrues intrinsic/estimated payout value rather than ASC 718 option-pricing Fair Value.",
+        "bridgeAdjustments": [
+          "Calculate grant-date Fair Value (Black-Scholes/RSU stock price) for all parent-granted equity awards held by German employees and book push-down compensation expense in US GAAP accounts (Dr Functional Payroll Expense / Cr APIC).",
+          "Remeasure German cash-settled virtual share / SAR provisions from HGB intrinsic/payout estimates to full ASC 718 Fair Value (including option time value) at each reporting date, and record excess tax benefits/shortfalls in US Income Tax Expense."
+        ]
+      },
+      "TAX": {
+        "overall": 4,
+        "substanceSummary": "Four material differences separate US ASC 740 from German HGB §§ 274/274a: (1) Scope & Net DTA Option—ASC 740 mandates deferred taxes for all entities and recognizes all DTAs gross with a Valuation Allowance, whereas HGB § 274a exempts Small/Micro corporations entirely AND § 274(1) s.2 makes recognizing a net DTA excess an optional election (many German entities carry zero net DTA!); (2) Loss carryforward cap—ASC 740 evaluates all future taxable income, whereas HGB § 274(1) s.4 strictly caps DTA recognition on NOLs to losses usable within the next 5 years; (3) Netting & BS placement—ASC 740 classifies all DTA/DTL strictly as Non-Current netted per jurisdiction, whereas HGB permits gross or net presentation; and (4) UTPs—ASC 740 enforces the 2-step >50% UTP recognition/measurement model and ASU 2023-09 >5% cash-tax disclosures.",
+        "bridgeAdjustments": [
+          "Calculate full ASC 740 Deferred Tax Assets and Liabilities from scratch (including deferred taxes on all US GAAP bridge adjustments such as Leases, Revenue PoC, Intangibles, and Pensions) if the German entity applied the § 274a small-entity exemption or opted out of net DTAs under § 274(1) s.2.",
+          "Remove HGB's arbitrary 5-year cap on tax loss carryforwards (recognizing full Gross DTA reduced by an ASC 740 >50% Valuation Allowance), and classify net DTA/DTL per tax jurisdiction strictly as Non-Current (ASU 2015-17).",
+          "Apply ASC 740's 2-step >50% model to uncertain German tax audit positions (Betriebsprüfung risks) and compile ASU 2023-09 jurisdictional cash-tax-paid disclosures."
+        ]
+      }
+    },
+    "GB_DE": {
+      "FS_PRES": {
+        "overall": 3,
+        "substanceSummary": "Both UK GAAP (FRS 102 Sec 3-8, CA 2006) and German GAAP (HGB §§ 242-278, DRS 21) present Fixed Assets at the top of the Balance Sheet and impose statutory formats in local language/currency (English/GBP vs. German/EUR). Key differences center on Cash Flow Statements and P&L structure: UK FRS 102 requires Cash Flow Statements for all Medium and Large entities (exempting only Small Sec 1A and Micro FRS 105), whereas German HGB exempts ALL non-listed standalone corporations (including Large GmbHs/AGs!) from Cash Flow and Equity Statements. On P&L, Germany heavily favors the Total Cost Method (§ 275(2)), whereas the UK defaults to Cost of Sales (Format 1). Going concern look-forward also differs: 12 months from Board authorization (UK) vs. 12 months from Balance Sheet date (Germany).",
+        "bridgeAdjustments": [
+          "Remap the German § 266 Balance Sheet into Companies Act 2006 Statutory or Adapted Formats and translate EUR balances into GBP.",
+          "Convert a German Total Cost Method P&L (§ 275(2), showing Inventory Changes and Own Work Capitalized) into UK CA 2006 Format 1 (Cost of Sales) or Format 2 (Nature) P&L.",
+          "Construct a full FRS 102 Sec 7 Cash Flow Statement, Net Debt Reconciliation, and Statement of Changes in Equity when consolidating a medium or large German subsidiary into UK GAAP.",
+          "Extend going-concern evaluation through the UK Board authorization date and compile CA 2006 average monthly employee counts."
+        ]
+      },
+      "POLICIES": {
+        "overall": 4,
+        "substanceSummary": "UK FRS 102 Sec 10 and German HGB diverge sharply on retrospective adjustments. Under UK FRS 102 Sec 10, voluntary accounting policy changes and corrections of material prior-period errors MUST be applied retrospectively by restating prior-year comparative columns and opening equity. Under German HGB, approved statutory prior-year columns are NOT restated; instead, policy-change catch-ups and prior-period error corrections discovered after adoption are booked directly in the CURRENT year's P&L (with Note explanations). Subsequent events cutoffs also differ: UK Sec 32 runs through Board authorization date, whereas HGB adjusting events run through FS preparation/adoption.",
+        "bridgeAdjustments": [
+          "Extract prior-period error corrections and policy-change catch-ups booked inside current-year German Other Operating Revenues/Expenses, remove them from current-year P&L, and restate prior-year UK comparative columns and opening Retained Earnings (FRS 102 Sec 10).",
+          "Extend subsequent-events review from German FS preparation/adoption through the UK Board authorization date (FRS 102 Sec 32)."
+        ]
+      },
+      "SEG_RP": {
+        "overall": 2,
+        "substanceSummary": "Neither UK FRS 102 nor standalone German HGB requires CODM operating-segment reporting (both limit non-listed large companies to revenue splits by activity and geographical market under CA 2006 and HGB § 285 Nr. 4). Related-party rules share a wholly owned subsidiary exemption (UK Sec 33.1A and HGB § 285 Nr. 21), but differ in scope: UK FRS 102 Sec 33 requires disclosing aggregate Key Management Personnel (KMP) compensation and (from FY2026) expanded Sec 1A small-entity disclosures covering all material related-party dealings, whereas German § 285 Nr. 21 discloses ONLY non-arm's-length dealings (plus Managing Director/Board pay under § 285 Nr. 9 with small-company exemptions).",
+        "bridgeAdjustments": [
+          "Compile aggregate Key Management Personnel (KMP) compensation and CA 2006 Directors' remuneration when consolidating German entities into UK GAAP.",
+          "Collect arm's-length related-party transactions with non-wholly-owned affiliates (excluded under German § 285 Nr. 21) for UK FRS 102 Sec 33 footnotes."
+        ]
+      },
+      "BUS_COMB": {
+        "overall": 2,
+        "substanceSummary": "UK FRS 102 Sec 19 and German HGB §§ 301/307/309 (DRS 23) are remarkably aligned on core consolidated purchase accounting: both capitalize directly attributable acquisition costs into deal cost, adjust contingent consideration against Goodwill, measure NCI strictly at proportionate share of identifiable net assets (Partial Goodwill), and treat Goodwill as finite-lived (capped at 10 years if useful life cannot be reliably estimated!). Remaining differences are minor: Germany's Transformation Act (UmwG § 24) permits book-value carryover in standalone legal mergers (UK Sec 19 restricts merger accounting to group reconstructions), and Negative Goodwill release mechanics differ slightly (UK releases as non-monetary assets recover vs. German release on realized bargain purchase/expected losses).",
+        "bridgeAdjustments": [
+          "Step up any German standalone legal merger accounted for at book-value carryover under UmwG § 24 to acquisition-date Fair Values unless qualifying as a UK group reconstruction.",
+          "Align Negative Goodwill ('Unterschiedsbetrag aus der Kapitalkonsolidierung') release timing with UK FRS 102 Sec 19.24 recovery of acquired non-monetary assets."
+        ]
+      },
+      "CONSOL": {
+        "overall": 3,
+        "substanceSummary": "Both UK CA 2006 / FRS 102 Sec 9 and German HGB §§ 290-293 consolidate controlled subsidiaries (>50% voting rights or dominant influence) and grant Small Group and intermediate-parent exemptions (HGB § 293 small groups up to €25m net assets / €50m net sales / 250 FTE vs. UK up to £7.5m net assets / £15m net turnover / 50 FTE; both allow sub-group exemptions when consolidated into equivalent higher parents). The key substantive gap is Joint Ventures: UK FRS 102 Sec 15 strictly mandates the Equity Method, whereas German HGB § 310 (DRS 27) permits choosing Proportionate Consolidation or Equity Method.",
+        "bridgeAdjustments": [
+          "Consolidate any German sub-group exempt under HGB § 293 (€25m/€50m/250) that exceeds UK CA 2006 Small Group limits (£7.5m/£15m/50) when translated into GBP.",
+          "Unwind any German Joint Venture accounted for under Proportionate Consolidation (§ 310 / DRS 27) into a single net Equity Method investment line under UK FRS 102 Sec 15."
+        ]
+      },
+      "FX": {
+        "overall": 4,
+        "substanceSummary": "Two clear divergences separate UK FRS 102 Sec 30 from German HGB §§ 244, 256a, and 308a. First, UK Sec 30 determines functional currency from primary cash flows, whereas HGB § 244 forces standalone German books into EUR. Second, UK Sec 30 translates all monetary items symmetrically at closing rates through P&L, whereas German HGB § 256a enforces the Imparity Principle—prohibiting unrealized FX gains on monetary items maturing in >1 year while booking losses immediately! Additionally, upon subsidiary disposal, UK Sec 30.13 prohibits recycling cumulative FX translation reserves from OCI to P&L, whereas German DRS 25 recycles them.",
+        "bridgeAdjustments": [
+          "Determine the German subsidiary's true functional currency under UK Sec 30 (if non-EUR, remeasure statutory EUR balances back into functional currency before translating to GBP).",
+          "Recognize unrealized FX gains on >1-year German foreign-currency monetary items (blocked by HGB § 256a) directly in UK P&L.",
+          "Upon disposal of a foreign subsidiary, reverse any German DRS 25 recycling of cumulative translation reserves out of P&L so they remain in UK OCI/Equity (FRS 102 Sec 30.13)."
+        ]
+      },
+      "HYPERINF": {
+        "overall": 2,
+        "substanceSummary": "UK FRS 102 Sec 31 mandates General Price-Level Restatement (indexing non-monetary items, equity, and P&L into current period-end purchasing power with net monetary gain/loss in P&L) prior to GBP translation. German DRS 25 allows choosing EITHER that exact price-level indexing approach OR the Temporal Method without inflation indexing.",
+        "bridgeAdjustments": [
+          "If the German group elected the DRS 25 Temporal Method for a hyperinflationary subsidiary, restate local-currency historical figures using a local general consumer price index under UK FRS 102 Sec 31 prior to GBP translation (no adjustment needed if the German group already used the DRS 25 inflation-indexed method)."
+        ]
+      },
+      "CASH_EQ": {
+        "overall": 2,
+        "substanceSummary": "Both UK FRS 102 Sec 7 and German DRS 21 define cash equivalents using a 3-month original maturity threshold, present bank overdrafts separately in Liabilities on the Balance Sheet, allow netting integral on-demand overdrafts in the Cash Flow Statement, and exclude restricted cash from Cash Funds. Key differences: UK Sec 7 requires a mandatory Net Debt Reconciliation table (including 2026 lease liabilities) and applies Cash Flow reporting to Medium/Large entities, whereas HGB exempts all non-listed standalone entities from Cash Flow Statements.",
+        "bridgeAdjustments": [
+          "Prepare a full FRS 102 Sec 7 Cash Flow Statement and mandatory Net Debt Reconciliation (combining cash, bank debt, and 2026 capitalized lease liabilities) for medium and large German entities consolidated into UK GAAP."
+        ]
+      },
+      "REV": {
+        "overall": 5,
+        "substanceSummary": "Major new 2026 divergence! Effective 1 January 2026, UK FRS 102 Sec 23 adopted the 5-step SSP control-transfer model, recognizing revenue over time for custom/service/construction contracts and unbundling multi-element contracts. German HGB strictly enforces the Realization Principle (§ 252(1)(4)) and PROHIBITS Percentage-of-Completion (PoC) accounting: uncompleted contracts remain in WIP Inventory at cost until final customer acceptance (Abnahme), with zero profit recognized until completion (anticipated losses accrued via Drohverlustrückstellung).",
+        "bridgeAdjustments": [
+          "Convert German uncompleted construction, engineering, and service contracts sitting in WIP Inventory ('Unfertige Leistungen') to over-time revenue recognition under 2026 UK FRS 102 Sec 23 where criteria are met (recognizing Contract Assets and margin).",
+          "Unbundle multi-element German contracts using relative Standalone Selling Prices (SSP), constrain variable consideration ('highly probable'), and impute interest on >12-month customer financing components.",
+          "Reclassify customer advances deducted from German Inventories (§ 268(5) s.2) to Contract Liabilities under UK Creditors."
+        ]
+      },
+      "LEASES": {
+        "overall": 5,
+        "substanceSummary": "Major new 2026 divergence! From 1 January 2026, UK FRS 102 Sec 20 eliminated lessee operating leases, capitalizing all leases onto the Balance Sheet as Right-of-Use (ROU) Assets and Lease Liabilities (with exemptions only for leases ≤12 months and individual low-value assets), splitting rent into straight-line ROU Depreciation plus Lease Interest below EBITDA. German HGB § 246(1)(2) follows Economic Ownership and BMF Tax Leasing Decrees (40%-90% useful-life rule): virtually all standard operating leases stay 100% OFF-BALANCE-SHEET in Germany, expensed straight-line in Other Operating Expenses!",
+        "bridgeAdjustments": [
+          "Inventory all German off-balance-sheet operating leases (offices, warehouses, machinery, vehicles), excluding only short-term (≤12 months) and individual low-value asset leases.",
+          "Capitalize ROU Assets and Lease Liabilities on the Balance Sheet under 2026 UK Sec 20 using the implicit rate, IBR, or FRS 102's 'obtainable borrowing rate'.",
+          "Reclassify German straight-line rent out of 'Sonstige betriebliche Aufwendungen' (boosting UK EBITDA) and book straight-line ROU Depreciation plus front-loaded Lease Interest in Finance Costs."
+        ]
+      },
+      "INV": {
+        "overall": 3,
+        "substanceSummary": "Both UK FRS 102 Sec 13 and German HGB § 253(5) mandate reversing prior inventory write-downs up to original cost when NRV recovers, and both require normal-capacity production overhead absorption. Differences arise on cost formulas and valuation ceilings: UK Sec 13 and CA 2006 strictly PROHIBIT LIFO, whereas German HGB § 256 allows LIFO; and German HGB § 253(4) writes down raw materials strictly to replacement/market price even when finished goods remain profitable above cost, whereas UK Sec 13 tests raw materials against NRV of finished goods. Income geography also differs if HGB uses Total Cost P&L.",
+        "bridgeAdjustments": [
+          "Recalculate any German LIFO inventory balances (§ 256) to FIFO or Weighted Average for UK FRS 102 Sec 13.",
+          "Reverse German raw-material replacement-cost write-downs where finished goods sell profitably above cost, and remap inventory movements/write-downs into UK Cost of Sales."
+        ]
+      },
+      "PPE": {
+        "overall": 3,
+        "substanceSummary": "Both allow an optional accounting policy choice for borrowing costs during construction (UK Sec 25 vs. HGB § 255(3)) and prohibit accruing future overhaul provisions. Three substantive differences remain: (1) UK Sec 17 permits the Fair Value Revaluation Model per PPE class (with Revaluation Reserve in OCI), whereas HGB strictly prohibits upward revaluation above historical cost; (2) UK Sec 17 mandates component depreciation for major parts with distinct lives, whereas HGB leaves componentization optional; and (3) HGB Asset Retirement Obligations accumulate ratably vs. UK full Day-1 PV capitalization.",
+        "bridgeAdjustments": [
+          "If the UK parent applies the Revaluation Model to land and buildings, obtain Fair Value appraisals for German historical-cost properties and book uplifts to Revaluation Reserve/OCI (plus deferred tax); if UK parent uses Cost Model, no revaluation adjustment is needed.",
+          "Apply mandatory UK component depreciation to significant German fixed assets (splitting roofs, HVAC, structures) and adjust German ratable AROs to Day-1 Present Value.",
+          "Align German tax-driven AfA lives and GWG €800 immediate write-offs to UK economic useful lives, and remap PPE disposal gains/losses into UK Operating Profit."
+        ]
+      },
+      "INTANG": {
+        "overall": 2,
+        "substanceSummary": "UK FRS 102 Sec 18/19 and German HGB §§ 248(2)/253(3) are strikingly well aligned! Both treat ALL intangible assets and Goodwill as finite-lived (capping Goodwill and uncertain-life intangibles strictly at 10 years when useful life cannot be reliably estimated!), both prohibit capitalizing research and internal brands/customer lists, and both grant an explicit accounting policy CHOICE to capitalize or expense qualifying internal development expenditure (with HGB locking capitalized development reserves from dividend distribution under § 268(8)).",
+        "bridgeAdjustments": [
+          "Align the development-cost policy election between UK parent and German subsidiary (e.g., if UK group policy capitalizes qualifying development under Sec 18.8H while the German subsidiary elected to expense under § 248(2), capitalize eligible development costs for UK reporting—or vice versa).",
+          "Verify alignment of Goodwill useful-life amortization estimates (both cap unreliable lives at 10 years)."
+        ]
+      },
+      "IMPAIR": {
+        "overall": 3,
+        "substanceSummary": "Both UK FRS 102 Sec 27 and German HGB § 253(5) mandate reversing prior impairment losses up to depreciated historical cost when conditions improve—except Goodwill impairment, which can NEVER be reversed in either country! However, impairment triggers and thresholds differ: UK Sec 27 triggers a 1-step CGU Recoverable Amount test (higher of FVLCS and discounted Value in Use) whenever ANY impairment indicator exists, whereas German HGB § 253(3) impairs Fixed Assets ONLY when the value decline is expected to be PERMANENT (gemildertes Niederstwertprinzip—ignoring temporary downturns).",
+        "bridgeAdjustments": [
+          "Test German Fixed Assets showing impairment indicators under UK Sec 27's 1-step CGU Recoverable Amount test even if the German entity deemed the decline 'temporary' under § 253(3) and recorded zero write-down.",
+          "Remap German impairment charges from 'Abschreibungen' and reversals from 'Sonstige betriebliche Erträge' into UK Operating Profit (or Revaluation Reserve for revalued UK assets)."
+        ]
+      },
+      "INV_PROP": {
+        "overall": 5,
+        "substanceSummary": "Total divergence! UK FRS 102 Sec 16 strictly separates Investment Property from PPE and MANDATES measuring third-party investment real estate at Fair Value through P&L (FVTPL) at every reporting date with zero depreciation (unrealized gains are non-distributable under CA 2006; intra-group rented property has a cost-model option). German HGB has NO Investment Property standard: all rental real estate sits inside PPE ('Sachanlagen') and MUST be measured at depreciated Historical Cost—fair-value revaluation is strictly prohibited!",
+        "bridgeAdjustments": [
+          "Reclassify German third-party rental properties out of PPE ('Sachanlagen') into UK Fixed Assets -> Investment Property (FRS 102 Sec 16).",
+          "Obtain year-end Fair Value appraisals, reverse cumulative German historical depreciation, recognize annual Fair Value gains/losses through UK P&L (plus deferred tax), and track cumulative unrealized gains as non-distributable reserves."
+        ]
+      },
+      "FIN_INST": {
+        "overall": 4,
+        "substanceSummary": "Both UK FRS 102 Sec 11 and German HGB retained an incurred/empirical credit-loss model (neither adopted IFRS 9 Day-1 ECL), yet three major measurement gaps exist: (1) UK Sec 11/12 measures quoted equity shares and ALL derivatives at Fair Value through P&L (FVTPL), whereas HGB keeps equities at Historical Cost and keeps positive-value derivatives off-balance-sheet; (2) UK Sec 11.13 requires discounting interest-free long-term related-party loans to market Present Value (creating equity contributions/distributions), whereas HGB carries loans at nominal settlement/cost amount; and (3) UK Sec 12 applies strict hedge accounting criteria vs. German § 254 Bewertungseinheiten.",
+        "bridgeAdjustments": [
+          "Remeasure German quoted equity investments from Historical Cost to Fair Value through P&L (FVTPL) under UK FRS 102 Sec 11/12.",
+          "Bring ALL German derivatives (including off-balance-sheet positive-value forwards and swaps) onto the Balance Sheet at Fair Value through P&L (unless qualifying for UK Sec 12 hedge accounting).",
+          "Discount German interest-free or below-market long-term intercompany loans to Present Value at market interest rates under UK Sec 11.13."
+        ]
+      },
+      "PROV": {
+        "overall": 3,
+        "substanceSummary": "Both UK FRS 102 Sec 21 and German HGB § 249 recognize external liabilities at the >50% probable threshold and mandate discounting long-term provisions. Three substantive gaps require adjustment: (1) HGB § 249 mandates accruing deferred maintenance completed within 3 months post-year-end and non-legal Kulanz warranties—both strictly PROHIBITED under UK Sec 21; (2) HGB § 253(2) mandates discounting >1-year provisions at 7-year average Bundesbank rates, whereas UK Sec 21 uses current pre-tax market rates; and (3) UK Sec 21 mandates full tabular rollforwards across all provision classes (Sec 1A exempt).",
+        "bridgeAdjustments": [
+          "Derecognize German 3-month deferred-maintenance provisions (§ 249(1) s.2 Nr. 1) and non-constructive Kulanz warranty provisions when converting to UK FRS 102 Sec 21.",
+          "Adjust German long-term provision discounting from 7-year average Bundesbank rates to current pre-tax market discount rates if material.",
+          "Compile a full tabular movement rollforward for all provision classes for UK Medium/Large group disclosures."
+        ]
+      },
+      "EMP_BEN": {
+        "overall": 4,
+        "substanceSummary": "Both UK Sec 28 and German HGB accrue short-term unused holiday pay and bonuses, yet Defined Benefit pension rules diverge across four major items: (1) Off-balance-sheet pensions—German Art. 28 EGHGB allows omitting indirect pension funds (Unterstützungskassen) from the Balance Sheet, whereas UK Sec 28 requires booking ALL DB deficits/surpluses; (2) Discount rate—UK Sec 28 uses current spot AA corporate bond yields, whereas HGB § 253(2) uses the 10-year Bundesbank average rate; (3) Actuarial remeasurements—UK Sec 28 books actuarial gains/losses permanently in OCI (zero recycling), whereas HGB books them immediately through P&L; and (4) P&L geography—UK Sec 28 calculates Net Interest using the AA discount rate inside Finance Costs.",
+        "bridgeAdjustments": [
+          "Recognize any off-balance-sheet German indirect pension obligations (Art. 28 EGHGB) on the UK Balance Sheet.",
+          "Remeasure German DB pension obligations using current spot AA corporate bond yields under UK Sec 28 instead of the 10-year Bundesbank average rate.",
+          "Reclassify all actuarial gains/losses and discount-rate fluctuations out of German P&L into UK Other Comprehensive Income (OCI), and split P&L cost into Operating Service Cost vs. Finance Net Interest."
+        ]
+      },
+      "SBP": {
+        "overall": 5,
+        "substanceSummary": "Total divergence on equity-settled employee share awards! UK FRS 102 Sec 26 requires recognizing grant-date Fair Value compensation expense over the vesting period (using accelerated tranche-by-tranche vesting and continuous forfeiture estimates), including subsidiary P&L expense for parent-granted equity awards. German HGB has NO Share-Based Payment standard and recognizes ZERO P&L expense or equity reserve for equity-settled stock/option awards (accruing only cash-settled phantom/SAR plans under § 249).",
+        "bridgeAdjustments": [
+          "Calculate grant-date Fair Value and book UK Sec 26 compensation expense (Dr Staff Costs / Cr Equity Capital Contribution) in German subsidiary accounts for all parent-granted options/RSUs omitted under HGB.",
+          "Remeasure German cash-settled SAR/VSOP provisions from intrinsic/payout estimates to option-pricing Fair Value under Sec 26.14."
+        ]
+      },
+      "TAX": {
+        "overall": 3,
+        "substanceSummary": "Both UK FRS 102 Sec 29 and German HGB § 274 use temporary/timing differences, enacted or substantively enacted tax rates, a net recoverable DTA approach (no separate Valuation Allowance), and prohibit discounting. Three key bridge items exist: (1) HGB § 274a exempts Small/Micro German corporations from deferred taxes entirely, AND § 274(1) s.2 makes recognizing a net DTA excess optional (UK Sec 29 mandates deferred taxes for all entities); (2) HGB caps DTA recognition on tax loss carryforwards strictly at losses expected to offset within 5 years (UK evaluates all probable future taxable profits); and (3) UK CA 2006 maps DTLs to Provisions and DTAs to Debtors (netted only when legally enforceable).",
+        "bridgeAdjustments": [
+          "Calculate full UK Sec 29 Deferred Tax Assets and Liabilities from scratch (including deferred tax on GAAP bridges such as 2026 Leases, Revenue PoC, Investment Property FVTPL, and Pensions) if the German entity used § 274a exemption or opted out of net DTAs under § 274(1) s.2.",
+          "Remove HGB's 5-year cap on tax loss carryforwards where future recoverability is probable beyond 5 years under UK Sec 29.",
+          "Offset German DTA and DTL balances only where legally enforceable within the same tax group/authority, mapping net DTL to UK Provisions and net DTA to UK Debtors."
+        ]
+      }
+    },
+    "PL_DE": {
+      "FS_PRES": {
+        "overall": 2,
+        "substanceSummary": "Polish GAAP (UoR Annex 1/4/5, KSR 1) and German GAAP (HGB §§ 266/275, DRS 21) share strong continental European structural DNA: both order Balance Sheets by INCREASING liquidity (Fixed Assets first, Equity first), mandate statutory language and local currency (Polish/PLN vs. German/EUR), enforce electronic tax/registry filings (e-Sprawozdanie + JPK_KR_PD vs. Unternehmensregister + E-Bilanz), and exempt smaller/non-listed entities from Cash Flow and Equity Statements (Poland exempts non-audited entities; Germany exempts all non-listed standalone corporations). Remaining differences: Poland mandates the numeric 'Nota Podatkowa' in Annex 1 and puts interest/dividends paid strictly in Financing and received in Investing (KSR 1), whereas Germany uses DRS 21 (allowing interest paid in Financing or Operating) and favors the Total Cost Method P&L (§ 275(2)).",
+        "bridgeAdjustments": [
+          "Translate statutory PLN/EUR balances and remap Polish Annex 1 captions into German § 266 / § 275 formats (or vice versa, converting between German Total Cost P&L and Polish Functional/Comparative P&L).",
+          "Align Cash Flow Statement lines if consolidating an audited Polish subsidiary into a listed German parent (reconciling KSR 1 vs. DRS 21 interest/dividend placement); construct a DRS 21 Cash Flow Statement if consolidating a non-audited Polish entity into a German group.",
+          "Compile the Polish 'Nota Podatkowa' book-tax numeric bridge when preparing Polish statutory accounts from German group policies."
+        ]
+      },
+      "POLICIES": {
+        "overall": 3,
+        "substanceSummary": "Both Poland (UoR Art. 8 / KSR 7) and Germany (HGB § 252(1)(6)) prohibit rewriting approved prior-year statutory comparative columns when correcting prior-period errors or making retrospective policy changes—yet they book the catch-up adjustment in DIFFERENT places! Polish KSR 7 posts prior-period error corrections and retrospective policy adjustments directly to Opening Equity ('Zysk/strata z lat ubiegłych'), leaving current-year Net Income untouched (explained via pro-forma notes). German HGB records policy-change catch-ups and prior-period error corrections directly inside the CURRENT year's P&L (typically Other Operating lines). Subsequent events cutoffs also differ: Polish AGM approval (Art. 54) vs. German FS preparation/adoption.",
+        "bridgeAdjustments": [
+          "Move prior-period error corrections and policy-change catch-ups posted to Polish Opening Equity ('Zysk/strata z lat ubiegłych') into current-year German P&L (Other Operating Revenues/Costs) when bridging to HGB—or vice versa, pull German current-year error corrections out of P&L into Opening Equity for Polish KSR 7.",
+          "Align subsequent-events cutoffs between German FS adoption and Polish AGM approval (UoR Art. 54)."
+        ]
+      },
+      "SEG_RP": {
+        "overall": 1,
+        "substanceSummary": "Very closely aligned! Neither Polish UoR nor standalone German HGB requires CODM operating-segment reporting (both limit large/standard entities to disaggregating revenues by business activity and geographical markets). On related parties, both jurisdictions focus footnote disclosures on material transactions NOT concluded at arm's-length market terms plus Management/Supervisory Board remuneration and loans—with German § 285 Nr. 21 granting an explicit wholly owned group subsidiary exemption and § 286(4) allowing a small-board salary privacy opt-out.",
+        "bridgeAdjustments": [
+          "Extract any arm's-length non-wholly-owned related-party dealings or board loan details required by either jurisdiction's Annex/Notes thresholds."
+        ]
+      },
+      "BUS_COMB": {
+        "overall": 2,
+        "substanceSummary": "Polish UoR Chapter 4a and German HGB §§ 301/307/309 (DRS 23) share almost identical acquisition mechanics: both capitalize directly attributable deal costs into acquisition cost, adjust contingent consideration against Goodwill, measure NCI strictly at proportionate share of identifiable net assets (Partial Goodwill), and treat Goodwill as finite-lived and systematically amortized. Only narrow statutory caps and merger rules differ: (1) Goodwill useful life defaults to 5 years (max 20 years with Note justification) in Poland vs. capped at 10 years if unreliable in Germany; (2) UmwG § 24 allows book-value carryover in German standalone legal mergers vs. Polish Art. 44c Pooling of Interests strictly for common-control/no-acquirer mergers; and (3) Negative Goodwill amortization differs slightly.",
+        "bridgeAdjustments": [
+          "Harmonize Goodwill amortization useful lives (Polish 5-year default / max 20-year justified term vs. German 10-year cap when life cannot be reliably estimated).",
+          "Align Negative Goodwill ('Ujemna wartość firmy' vs. 'Unterschiedsbetrag aus der Kapitalkonsolidierung') release schedules and verify UmwG § 24 carryover mergers."
+        ]
+      },
+      "CONSOL": {
+        "overall": 2,
+        "substanceSummary": "Highly aligned! Both Polish UoR Chapter 6 and German HGB §§ 290-293 consolidate controlled subsidiaries (>50% voting power or governing control), grant Small Group and EU/EEA intermediate-parent exemptions (Poland: 40M PLN net assets / 80M PLN net sales / 250 FTE post-elim; Germany: €25m net assets / €50m net sales / 250 FTE), apply the Equity Method to associates, and uniquely—unlike US GAAP and UK GAAP—BOTH grant an explicit accounting policy choice for Joint Ventures between Proportionate Consolidation AND the Equity Method (UoR Art. 59 vs. HGB § 310 / DRS 27)!",
+        "bridgeAdjustments": [
+          "Align Joint Venture accounting policy election (Proportionate Consolidation vs. Equity Method) between parent and subsidiary consolidation packages.",
+          "Check Small Group exemption thresholds (40M PLN vs. €25m net assets) and screen German SPEs under HGB § 290(2)(4) economic risk/reward rules."
+        ]
+      },
+      "FX": {
+        "overall": 4,
+        "substanceSummary": "Although both Poland (UoR Art. 45) and Germany (HGB § 244) strictly mandate local currency in standalone books (PLN vs. EUR, prohibiting functional currency elections), two major substantive measurement divergences separate them: (1) Year-end FX Imparity—Polish UoR Art. 30 symmetrically recognizes BOTH unrealized FX gains and losses on all monetary items in P&L regardless of maturity, whereas German HGB § 256a sentence 2 prohibits recognizing unrealized FX gains on monetary items maturing in MORE THAN 1 YEAR (while booking losses immediately)! (2) Construction FX—Polish Art. 28(4) mandates capitalizing FX gains/losses on loans financing Fixed Assets/Intangibles under construction into asset cost, whereas German HGB prohibits capitalizing FX differences into PPE/Intangibles.",
+        "bridgeAdjustments": [
+          "Identify all long-term (>1 year) foreign-currency receivables, loans, and liabilities: reverse unrealized FX gains booked under Polish Art. 30 when converting to German HGB § 256a (or recognize blocked German >1-year unrealized FX gains when converting to Polish UoR).",
+          "Strip out foreign-exchange differences capitalized into Polish assets under construction pursuant to UoR Art. 28(4) when bridging to German HGB (moving them to Financial Result and adjusting depreciation)."
+        ]
+      },
+      "HYPERINF": {
+        "overall": 2,
+        "substanceSummary": "Neither Polish UoR nor German HGB contains a standalone hyperinflation statute. Under UoR Art. 10(3), consolidating Polish parents fall back to IAS 29 (mandatory general price-level inflation indexing prior to closing-rate translation). Under German DRS 25, consolidating German parents choose EITHER inflation-indexed closing-rate translation OR Temporal Method historical-rate translation without indexing.",
+        "bridgeAdjustments": [
+          "Align hyperinflationary subsidiary translation if the German parent elected the DRS 25 Temporal Method while the Polish sub-group applied IAS 29 inflation indexing under UoR Art. 10(3) (zero adjustment if both apply price-level indexing)."
+        ]
+      },
+      "CASH_EQ": {
+        "overall": 1,
+        "substanceSummary": "Virtually identical! Both Polish KSR 1 and German DRS 21 define cash equivalents using a 3-month original maturity rule, present bank overdrafts separately in Liabilities on the Balance Sheet, allow netting integral on-demand overdrafts inside Cash in the Cash Flow Statement, and exclude restricted cash (such as Polish VAT MPP split-payment and ZFŚS accounts) from Cash Funds.",
+        "bridgeAdjustments": [
+          "Map Polish Cash from Short-Term Investments ('Inwestycje krótkoterminowe') directly to German Current Assets line B.IV ('Kassenbestand, Guthaben bei Kreditinstituten'), preserving restricted cash disclosures."
+        ]
+      },
+      "REV": {
+        "overall": 4,
+        "substanceSummary": "Major divergence on Percentage-of-Completion and contract unbundling! Polish National Standard KSR 15 brings goods and services revenue recognition closely in line with the 5-step SSP control-transfer model, and UoR Art. 34a mandates Percentage-of-Completion (PoC) recognition for uncompleted long-term contracts (>6 months). Conversely, German HGB enforces the strict Realization Principle (§ 252(1)(4)) and PROHIBITS PoC accounting: uncompleted contracts must remain in WIP Inventory at production cost until final customer acceptance (Abnahme), with zero interim profit recognition!",
+        "bridgeAdjustments": [
+          "Reverse Polish Percentage-of-Completion unbilled revenue and profit recognized on uncompleted >6-month contracts under UoR Art. 34a when converting to German HGB, carrying those contracts strictly at production cost inside WIP Inventory ('Unfertige Leistungen') until final acceptance (while retaining full loss provisions if loss-making).",
+          "Check KSR 15 multi-element unbundling adjustments against German delivery/acceptance timing."
+        ]
+      },
+      "LEASES": {
+        "overall": 3,
+        "substanceSummary": "Both Poland (UoR Art. 3(4)) and Germany (HGB § 246(1)(2)) keep standard operating leases OFF-BALANCE-SHEET (neither adopted IFRS 16 / ASC 842!), yet their classification criteria differ materially: Poland uses 7 IFRS-like economic substance tests (≥75% useful life, ≥90% FV PV, etc.) plus the Art. 3(6) tax-rule election exclusively for non-audited SMEs, whereas Germany classifies leases strictly via BMF Tax Leasing Decrees ('Leasing-Erlasse', 40%-90% basic lease term rule and option pricing) for ALL entities regardless of audit status.",
+        "bridgeAdjustments": [
+          "Re-test Polish finance-leased assets (capitalized by audited Polish entities under Art. 3(4)'s 75%/90% rules) against German BMF 40%-90% tax leasing criteria: leases falling within Germany's 40%-90% full-payout window must be derecognized off-balance-sheet into 'Sonstige betriebliche Aufwendungen' under HGB (and vice versa if a Polish non-audited SME followed tax rules differing from BMF criteria)."
+        ]
+      },
+      "INV": {
+        "overall": 2,
+        "substanceSummary": "Both Polish UoR Art. 34/35c and German HGB §§ 253/256 permit FIFO, Weighted Average, and LIFO cost flows and mandate reversing prior inventory write-downs up to original cost when prices recover. Differences are narrow: (1) HGB § 255(2) strictly mandates capitalizing material overhead, production overhead, and production depreciation into manufacturing cost (Polish KSR 13 also allocates normal overhead, with slight differences in small-entity rules); and (2) Income Statement geography differs—Poland records inventory write-downs and reversals in Other Operating Costs/Revenues, whereas Germany reflects them inside Cost of Materials / Inventory Changes (Total Cost P&L) or Cost of Sales.",
+        "bridgeAdjustments": [
+          "Reclassify Polish inventory write-downs and reversals from 'Pozostałe koszty/przychody operacyjne' into German Cost of Materials / Inventory Changes (§ 275(2)) or Cost of Sales (§ 275(3)).",
+          "Verify that German manufacturing cost allocations include mandatory production overhead and depreciation under § 255(2)."
+        ]
+      },
+      "PPE": {
+        "overall": 3,
+        "substanceSummary": "Both Poland (UoR Art. 28/31) and Germany (HGB § 253) strictly mandate the Historical Cost Model (prohibiting upward revaluation). Three clear practical gaps remain: (1) Component depreciation—mandatory under Polish KSR 11 vs. optional under HGB (IDW RH HFA 1.016); (2) Borrowing costs & construction FX—mandatory capitalization of construction interest (Art. 28(8)) AND construction-loan FX (Art. 28(4)) in Poland vs. optional interest capitalization (§ 255(3)) and banned FX capitalization in Germany; and (3) Low-value thresholds (10,000 PLN ~€2,300 in Poland vs. €800 GWG in Germany).",
+        "bridgeAdjustments": [
+          "Remove construction-loan FX differences capitalized under Polish Art. 28(4) when converting to German HGB, and align construction borrowing-cost elections (UoR mandatory vs. HGB § 255(3) option).",
+          "Reconcile component depreciation schedules (Polish mandatory KSR 11 vs. German optional) and harmonize low-value asset expensing thresholds (10,000 PLN vs. €800 GWG)."
+        ]
+      },
+      "INTANG": {
+        "overall": 3,
+        "substanceSummary": "Both jurisdictions carry intangibles and Goodwill at finite-lived Cost (no indefinite lives), yet development-cost capitalization timing and Goodwill caps differ: (1) Poland (UoR Art. 33(2)) allows capitalizing internal development costs ONLY AFTER successful completion (amortized max 5 years), whereas Germany (HGB § 248(2)) allows capitalizing eligible development costs DURING the development phase (triggering a § 268(8) dividend block); and (2) Goodwill amortizes over 5 years default (max 20 years justified) in Poland vs. capped at 10 years if life unreliable in Germany.",
+        "bridgeAdjustments": [
+          "If a German parent elects § 248(2) mid-project development capitalization, capitalize eligible Polish in-progress development spend; conversely, if converting Polish completed development assets ('Koszty zakończonych prac rozwojowych') to a German parent that expenses development under § 248(2), write them off to P&L.",
+          "Harmonize Goodwill useful lives (Polish 5-20 yrs vs. German 10-yr cap when life cannot be reliably estimated)."
+        ]
+      },
+      "IMPAIR": {
+        "overall": 2,
+        "substanceSummary": "Both Poland (KSR 4 / UoR Art. 35c) and Germany (HGB § 253(3)-(5)) require reversing prior impairment write-downs up to depreciated historical cost when conditions recover—except purchased Goodwill, whose impairment can NEVER be reversed in either country! The key difference lies in the trigger for Fixed Assets: Polish KSR 4 performs a 1-step CGU test (higher of Net Selling Price and discounted Value in Use) whenever impairment indicators exist, whereas German HGB § 253(3) impairs Fixed Assets ONLY when the value decline is expected to be PERMANENT (gemildertes Niederstwertprinzip—ignoring temporary downturns).",
+        "bridgeAdjustments": [
+          "Reverse Polish Fixed Asset impairments triggered by temporary downturns if expected to recover under German HGB § 253(3)'s 'permanent diminution' standard (or conversely, perform KSR 4 CGU Value-in-Use testing on German assets showing temporary indicators).",
+          "Remap Polish impairment charges from 'Pozostałe koszty operacyjne' into German 'Abschreibungen' (§ 275 / § 277(3))."
+        ]
+      },
+      "INV_PROP": {
+        "overall": 3,
+        "substanceSummary": "Polish UoR Art. 3(1)(17) separates Investment Property ('Nieruchomości inwestycyjne') under Long-Term Investments and grants a choice under Art. 28(1)(1a) between the depreciated PPE Cost Model OR Market/Fair Value through Other Operating Revenues/Costs. German HGB has NO separate Investment Property standard: all rental real estate sits inside Tangible Fixed Assets ('Sachanlagen') and MUST be measured strictly at depreciated Historical Cost.",
+        "bridgeAdjustments": [
+          "If the Polish entity elected Market/Fair Value under UoR Art. 28(1)(1a), reverse all cumulative fair value gains/losses out of Retained Earnings and Other Operating lines, remap the property into German Tangible Fixed Assets ('Sachanlagen'), and book catch-up historical depreciation under HGB § 253.",
+          "If the Polish entity already uses the Cost Model, simply remap the property from Long-Term Investments into German Tangible Fixed Assets (no P&L impact)."
+        ]
+      },
+      "FIN_INST": {
+        "overall": 3,
+        "substanceSummary": "Neither jurisdiction uses IFRS 9 / US CECL Day-1 expected credit loss reserves on performing receivables (both use incurred/specific plus general historical allowances). However, investment and derivative valuation diverge for audited entities: Poland's MinFin Financial Instruments Regulation requires FVTPL for trading derivatives (both positive and negative fair values) and permits Available-for-Sale (AFS) equity revaluation in Revaluation Reserve/OCI (non-audited SMEs use simplified UoR cost rules). German HGB keeps ALL non-bank securities strictly at Historical Cost (prohibiting upward AFS/trading gains) and leaves positive-value derivatives 100% off-balance-sheet (accruing only negative values unless hedged under § 254).",
+        "bridgeAdjustments": [
+          "Reverse unrealized upward fair-value gains on Polish Available-for-Sale (AFS) and Trading securities (from Revaluation Reserve or P&L) back to Historical Cost for German HGB.",
+          "Derecognize positive-fair-value derivative assets booked by audited Polish entities (off-balance-sheet under German HGB, keeping only negative fair-value provisions unless hedged under § 254).",
+          "Remap Polish principal bad-debt allowances from 'Pozostałe koszty operacyjne' into German Other Operating Expenses / SG&A."
+        ]
+      },
+      "PROV": {
+        "overall": 3,
+        "substanceSummary": "Both Poland (UoR Art. 35d / KSR 6) and Germany (HGB § 249 / § 253) recognize external obligations at >50% likelihood and discount long-term provisions. Three practical gaps require adjustment: (1) Germany mandates accruing deferred maintenance completed within 3 months post-year-end (§ 249(1) s.2 Nr. 1) and non-legal Kulanz warranties—not permitted as provisions under Polish KSR 6; (2) Germany mandates discounting >1-year provisions at official 7-year average Bundesbank rates (routing unwinding to Financial Result), whereas Poland uses Treasury yields; and (3) Polish Annex 1 places known accrued expenses ('Bierne RMK') inside the Provisions Balance Sheet heading, whereas German § 266 puts known accruals (e.g., unbilled supplier invoices) in Liabilities ('Verbindlichkeiten').",
+        "bridgeAdjustments": [
+          "Reclassify Polish known accrued expenses ('Bierne RMK' for unbilled goods/services received) out of Provisions into German 'Verbindlichkeiten' (keeping uncertain holiday/bonus accruals in German 'Sonstige Rückstellungen').",
+          "Reverse German 3-month deferred-maintenance provisions (§ 249(1) s.2 Nr. 1) and Kulanz provisions when converting to Polish UoR, and align long-term provision discounting (7-year Bundesbank average vs. Polish Treasury yields)."
+        ]
+      },
+      "EMP_BEN": {
+        "overall": 3,
+        "substanceSummary": "Both Poland (KSR 6) and Germany (HGB § 249/253) accrue unused annual leave and post-employment obligations (Polish statutory retirement severances vs. German Direct Pensions) with ALL actuarial gains and losses flowing immediately through P&L (neither uses OCI!). Key divergences: (1) Discount rates—Polish Treasury yields vs. German 10-year Bundesbank average rates; (2) German Art. 28 EGHGB allows omitting indirect pension funds from the Balance Sheet; and (3) Polish Art. 39(6) allows non-audited SMEs to waive immaterial holiday and severance accruals.",
+        "bridgeAdjustments": [
+          "Accrue unused vacation and statutory severance provisions if waived by a non-audited Polish SME under Art. 39(6) (when material under HGB).",
+          "Adjust German direct pension provisions from 10-year Bundesbank average rates or Art. 28 EGHGB off-balance-sheet omissions when aligning group pension assumptions, and map German interest unwinding inside Financial Result (§ 277(5))."
+        ]
+      },
+      "SBP": {
+        "overall": 2,
+        "substanceSummary": "Neither Poland (UoR) nor Germany (HGB) has a domestic Share-Based Payment standard! Both accrue cash-settled virtual shares / SARs as personnel provisions over the vesting period. The only practical divergence arises on equity-settled parent stock awards: audited Polish subsidiaries may elect under UoR Art. 10(3) to recognize IFRS 2 grant-date Fair Value expense in P&L with an equity credit, whereas German HGB prohibits recognizing P&L compensation expense for equity-settled awards without a parent cash recharge.",
+        "bridgeAdjustments": [
+          "Reverse any IFRS 2 equity-settled compensation expense booked by an audited Polish subsidiary via UoR Art. 10(3) (absent a binding intercompany cash recharge) when consolidating into a German HGB parent."
+        ]
+      },
+      "TAX": {
+        "overall": 3,
+        "substanceSummary": "Both Poland (UoR Art. 37 / KSR 2) and Germany (HGB §§ 274/274a) exempt smaller entities from deferred taxes (non-audited entities in Poland; Small/Micro corporations in Germany) and prohibit discounting. Three concrete differences remain: (1) Net DTA Option & Loss Cap—Germany makes recognizing a net DTA excess optional (§ 274(1) s.2) and caps NOL DTAs at losses usable within 5 years, whereas Poland mandates recognizing probable DTAs (subject to SME opt-out) without a 5-year limit; (2) Netting—German § 274(1) s.3 permits netting DTA and DTL on the Balance Sheet, whereas Polish XML schemas strictly prohibit netting DTA ('Długoterminowe RMK') and DTL ('Rezerwa'); and (3) Tax rates (~30% German CIT+Trade Tax vs. 19%/9% Polish CIT).",
+        "bridgeAdjustments": [
+          "Gross up German net-presented DTA/DTL balances onto opposite sides of the Polish Balance Sheet ('Długoterminowe RMK' vs. 'Rezerwa') when converting to Polish XML—or net Polish DTA/DTL if the German parent elects net presentation under § 274(1) s.3.",
+          "Apply HGB's 5-year loss-utilization cap and optional net DTA election (§ 274(1) s.2) when bridging Polish DTAs into German HGB, and recalculate deferred taxes on all GAAP bridge adjustments at local statutory rates."
         ]
       }
     }
